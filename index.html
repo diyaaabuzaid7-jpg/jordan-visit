@@ -2053,7 +2053,7 @@ const FX=(function(){
   <div class="pp"><div class="pp-name"><span class="eyebrow">${esc(X("name"))}</span>${shared?`<b>${esc(nm||"—")}</b>`:`<input id="ppName" maxlength="40" value="${esc(nm)}" placeholder="${esc(X("namePh"))}" aria-label="${esc(X("name"))}">`}</div><div class="pp-head"><b>${n}</b> / ${STAMPS.length} ${esc(U("collected"))}</div>
   <div class="pp-grid">${STAMPS.map(s=>`<figure class="pp-slot ${p[s.id]?"on":""}">${stampSVG(s.id,{date:p[s.id],ghost:!p[s.id]})}<figcaption>${esc(s.n[ar()])}<small>${p[s.id]?esc(p[s.id]):esc(U("notYet"))}</small></figcaption></figure>`).join("")}</div></div>
   ${shared?"":`<div class="pp-share"><p class="eyebrow">${esc(X("share"))}</p><div class="soc">
-   <button data-s="native">${esc(X("share"))}</button><button data-s="wa">WhatsApp</button><button data-s="fb">Facebook</button><button data-s="ig">Instagram</button><button data-s="x">X</button><button data-s="tg">Telegram</button><button data-s="li">LinkedIn</button></div></div>
+   <button data-s="native">${esc(X("share"))}</button><button data-s="wa">WhatsApp</button><button data-s="fb">Facebook</button><button data-s="ig">Instagram</button><button data-s="x">X</button><button data-s="li">LinkedIn</button></div></div>
   <div class="pp-act"><button class="btn dark" id="ppCopy">${esc(U("keep"))}</button><button class="btn dark" id="ppImg">${esc(U("save"))}</button>${n?`<button class="linkbtn" id="ppReset">${esc(U("reset"))}</button>`:""}</div><p id="ppMsg" class="fx-note" aria-live="polite"></p>`}
   <div class="pp-demo"><p class="eyebrow">${esc(U("stampLink"))}</p><p class="fx-note">${esc(U("stampHow"))}</p><div class="pp-links">${STAMPS.map(s=>`<a href="#stamp-${s.id}-${STAMP_KEY[s.id]}">${esc(s.n[ar()])}</a>`).join("")}</div></div></section>`;}
  function govSection(){return `<section class="sec band" id="map"><div class="wrap">
@@ -2080,7 +2080,7 @@ const FX=(function(){
     const msg=document.getElementById("ppMsg");const go=h=>{const a=document.createElement("a");a.href=h;a.target="_blank";a.rel="noopener";a.click();};
     switch(b.dataset.s){case"native":if(navigator.share){try{await navigator.share({title:t,url});}catch(e){}}else{try{await navigator.clipboard.writeText(url);msg.textContent=U("copied");}catch(e){msg.textContent=url;}}break;
      case"wa":go("https://wa.me/?text="+tt+"%20"+u);break;case"fb":go("https://www.facebook.com/sharer/sharer.php?u="+u);break;
-     case"x":go("https://twitter.com/intent/tweet?text="+tt+"&url="+u);break;case"tg":go("https://t.me/share/url?url="+u+"&text="+tt);break;
+     case"x":go("https://twitter.com/intent/tweet?text="+tt+"&url="+u);break;
      case"li":go("https://www.linkedin.com/sharing/share-offsite/?url="+u);break;
      case"ig":try{await navigator.clipboard.writeText(url);}catch(e){}msg.textContent=X("igNote");go("https://www.instagram.com/");break;}});}
   if(id==="home"){leafletReady(()=>{L_=window.L;const el=document.getElementById("govMap");if(!el)return;const m=base(el,[31.2,36.4],7);
