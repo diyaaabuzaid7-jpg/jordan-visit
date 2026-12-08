@@ -690,6 +690,11 @@ h1,h2,h3,h4{font-weight:400;letter-spacing:-.012em}
 [lang="ar"] .dcard h3,[lang="ar"] .lm-grid .lmk h3,[lang="ar"] .ess-i h3,[lang="ar"] .exp h3,[lang="ar"] .fxc-h h3,[lang="ar"] .dyk p{font-weight:700;line-height:1.55}
 [lang="ar"] .ch-tag,[lang="ar"] .dcard .tg,[lang="ar"] .toc .t,[lang="ar"] .pager span,[lang="ar"] .maplist .t{line-height:1.5}
 [lang="ar"] .stats b,[lang="ar"] .tl time,[lang="ar"] .fxc-out{font-family:"Playfair Display",Georgia,serif!important}
+
+/* v8c · flag + language code side by side on wide screens */
+.lang .lcode{display:none;font-size:.66rem;font-weight:600;letter-spacing:.12em;margin-inline-start:6px}
+@media(min-width:1180px){.lang{gap:10px}.lang .lcode{display:inline}.lang button{padding:6px 4px!important}}
+@media(max-width:620px){.lang .lcode{display:inline}.lang-pop .lcode{display:none}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
@@ -2636,7 +2641,7 @@ function chrome(){
     `<li><a href="#sources"><span class="n">09</span><span class="t">${esc(T("srcTitle"))}</span><span class="s">${esc(T("srcSub"))}</span></a></li>`;
   $("#footNav").innerHTML=`<a href="#home">${esc(T("cover"))}</a>`+CH.map((c,i)=>`<a href="#${c.id}">${esc(cname(i))}</a>`).join("")+`<a href="#sources">${esc(T("srcTitle"))}</a>`;
   const pb=$("#ppBtn");if(pb){let n=0;try{n=Object.keys(JSON.parse(localStorage.getItem("jordan-passport")||"{}")).length;}catch(e){}pb.innerHTML=`<span>${esc(FX.U("passport"))}</span><b>${n}</b>`;}
-  $$(".lang").forEach(box=>{box.classList.remove("open");const fb=l=>`<button type="button" data-lang="${l[0]}" lang="${l[0]}" aria-pressed="${l[0]===lang}" title="${l[2]}" aria-label="${l[2]}" style="order:${LANGS.indexOf(l)}"><span class="flag">${FLAG[l[0]]}</span><span class="lname">${l[2]}</span></button>`;
+  $$(".lang").forEach(box=>{box.classList.remove("open");const fb=l=>`<button type="button" data-lang="${l[0]}" lang="${l[0]}" aria-pressed="${l[0]===lang}" title="${l[2]}" aria-label="${l[2]}" style="order:${LANGS.indexOf(l)}"><span class="flag">${FLAG[l[0]]}</span><span class="lcode">${l[1]}</span><span class="lname">${l[2]}</span></button>`;
     box.innerHTML=fb(LANGS.find(l=>l[0]===lang))+`<div class="lang-pop">${LANGS.filter(l=>l[0]!==lang).map(fb).join("")}</div>`;});
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");$$(".lang.open").forEach(x=>{if(!b||!x.contains(b))x.classList.remove("open");});if(!b)return;if(b.dataset.lang===lang){const bx=b.closest(".lang");if(bx)bx.classList.toggle("open");return;}
