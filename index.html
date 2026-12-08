@@ -584,6 +584,32 @@ article>header.cover{min-height:88vh;min-height:88svh}
 [lang="ar"] .glance dt{font-size:.84rem}
 @media(max-width:620px){.dcard{aspect-ratio:5/6}.jump{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.jump a{flex:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.js .rv{transition:none!important;opacity:1!important;transform:none!important}}
+
+/* v5 · Arabic letter quotation + currency converter */
+.edq{margin:0 0 1.5em;padding:6px 0;padding-inline-start:20px;border-inline-start:2px solid var(--terra)}
+.edq p{margin:0;font-family:var(--display);font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.75;color:var(--terra)}
+.edq cite{display:block;margin-top:8px;font-style:normal;font-size:.86rem;color:var(--mute)}
+.fxc{margin-top:clamp(14px,1.8vw,22px);background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--terra);padding:clamp(22px,3vw,40px);display:grid;gap:18px}
+.fxc-h{display:flex;align-items:flex-start;gap:14px}
+.fxc-h .ico{width:32px;height:32px;color:var(--terra);margin-top:4px}
+.fxc-h h3{font-size:clamp(1.6rem,2.4vw,2.2rem)}
+.fxc-h p{margin:4px 0 0;font-size:.92rem;color:var(--mute)}
+.fxc-row{display:grid;gap:12px;grid-template-columns:1fr;align-items:end}
+@media(min-width:760px){.fxc-row{grid-template-columns:1fr 1.3fr auto 1.3fr}}
+.fxc label{display:grid;gap:6px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:500;min-width:0}
+.fxc input,.fxc select{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink);background:#fff;border:1px solid var(--line);padding:12px 14px;border-radius:2px;width:100%;min-width:0;height:50px}
+.fxc input:focus,.fxc select:focus{outline:2px solid var(--gold);outline-offset:1px}
+#fxSwap{height:50px;width:50px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;justify-self:center;background:#fff;transition:background .25s,transform .3s}
+#fxSwap:hover{background:var(--panel);transform:rotate(180deg)}
+#fxSwap .ico{width:22px;height:22px;color:var(--terra)}
+.fxc-out{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.7rem,3.6vw,2.8rem);line-height:1.15;color:var(--terra);font-variant-numeric:lining-nums;direction:ltr;text-align:start}
+[dir="rtl"] .fxc-out{text-align:right}
+.fxc-out.err{font-family:var(--body);font-size:1rem;color:var(--mute);direction:inherit}
+.fxc-rate{margin:0;font-size:.9rem;color:var(--ink)}
+.fxc-note{margin:0;font-size:.78rem;color:var(--mute)}
+.fxc-note a{color:var(--terra)}
+[lang="ar"] .fxc label{font-size:.86rem}
+@media(max-width:759px){#fxSwap{justify-self:start}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
@@ -718,7 +744,14 @@ const SRC = {
   s27: ["The National", "Jordan scraps clocks moving to winter time (5 October 2022)", "https://www.thenationalnews.com/mena/2022/10/05/jordan-scraps-clocks-moving-to-winter-time", ["All six destinations"]],
   s28: ["Jordan Tourism Board", "Petra: how to get there – airports, JETT buses, car hire", "https://en.visitjordan.com/blog/external/7612/petra-jordan-how-to-get-there--the-complete-transportation-guide-for-visiting-petra", ["All six destinations"]],
   s29: ["Government of Jordan e-portal", "Central Bank of Jordan: general information (sole issuer of the dinar)", "https://form.jordan.gov.jo/wps/wcm/connect/gov/eGov/Government+Ministries+_+Entities/Central+Bank+of+Jordan/General+Information", ["All six destinations"]],
-  s30: ["GOV.UK", "Foreign travel advice: Jordan", "https://www.gov.uk/foreign-travel-advice/jordan", ["All six destinations"]]
+  s30: ["GOV.UK", "Foreign travel advice: Jordan", "https://www.gov.uk/foreign-travel-advice/jordan", ["All six destinations"]],
+  s31: ["Yaqut al-Hamawi (13th c.)", "Mu‘jam al-Buldan (Dictionary of Countries), entries for Jerash and Amman – Arabic Wikisource", "https://ar.wikisource.org/wiki/%D9%85%D8%B9%D8%AC%D9%85_%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D8%A7%D9%86", ["Jerash", "Amman"]],
+  s32: ["Ibn Shaddad (13th c.)", "al-A‘laq al-Khatira, on Ajloun Castle and the monk Ajloun – al-Maktaba al-Shamela", "https://shamela.ws/book/758/76", ["Ajloun"]],
+  s33: ["Mark Twain (1869)", "The Innocents Abroad, chapter on the Dead Sea – Project Gutenberg", "https://www.gutenberg.org/ebooks/3176", ["The Dead Sea"]],
+  s34: ["Saudi Aramco World (1976)", "Carving their names on the walls of time – on J. W. Burgon's 1845 poem Petra", "https://archive.aramcoworld.com/issue/197602/carving.their.names.on.the.walls.of.time.htm", ["Petra"]],
+  s35: ["New7Wonders", "Official declaration of the New 7 Wonders of the World, Lisbon, 7 July 2007", "https://about.new7wonders.com/2011/02/09/looking-back-looking-forward", ["Petra"]],
+  s36: ["Jerash Festival (official)", "About the Jerash Festival for Culture and Arts, founded 1981", "https://jerashfestival.jo/about-the-festival", ["Jerash"]],
+  s37: ["Lonely Planet", "Tell Mar Elias, Ajloun", "https://www.lonelyplanet.com/pois/1105584", ["Ajloun"]]
 };
 
 /* ---------- CHAPTERS ---------- */
@@ -769,7 +802,7 @@ const CH = [
     ["The World Heritage property includes ancient copper mines as well as temples, churches and tombs.", "s2"]
   ],
   gallery: [["pG1", "Ad Deir and the mountains that hide it."], ["pG2", "Niches inside the Urn Tomb."], ["pG3", "Sandstone strata in the Siq."]],
-  sources: ["s1", "s2", "s3", "s4", "s23"]
+  sources: ["s1", "s2", "s3", "s4", "s34", "s35", "s23"]
 },
 {
   id: "wadi-rum", name: "Wadi Rum", ar: "وادي رم", tag: "The Valley of the Moon",
@@ -865,7 +898,7 @@ const CH = [
     ["Despite its fame, Jerash is not on the World Heritage List. It has been on Jordan’s Tentative List since 2004.", "s8"]
   ],
   gallery: [["jG1", "The Temple of Artemis at sunset."], ["jG2", "Corinthian capitals against the sky."], ["jG3", "Carved detail on the Nymphaeum."]],
-  sources: ["s8", "s9", "s10", "s11", "s12", "s17", "s23"]
+  sources: ["s8", "s9", "s10", "s11", "s12", "s17", "s31", "s36", "s23"]
 },
 {
   id: "dead-sea", name: "The Dead Sea", ar: "البحر الميت", tag: "Between Earth and Sky",
@@ -911,7 +944,7 @@ const CH = [
     ["Its Arabic name, Al-Bahr Al-Mayyit, means “Sea of Death”; in Hebrew it is the “Salt Sea”.", "s13"]
   ],
   gallery: [["dG1", "Weightless on the densest water on Earth."], ["dG2", "The Jordan River at the Baptism Site."], ["dG3", "Where Wadi Mujib meets the sea."]],
-  sources: ["s13", "s14", "s20", "s21", "s23"]
+  sources: ["s13", "s14", "s20", "s21", "s33", "s23"]
 },
 {
   id: "amman", name: "Amman", ar: "عمّان", tag: "Where History Meets Modern Life",
@@ -959,7 +992,7 @@ const CH = [
     ["Amman takes its name from the Ammonites, who made it their capital in the thirteenth century BC.", "s16"]
   ],
   gallery: [["aG1", "The Citadel above the lower town."], ["aG2", "The city seen from Al Ashrafiyeh."], ["aG3", "Stonework of the Umayyad complex."]],
-  sources: ["s16", "s11", "s10", "s17", "s23"]
+  sources: ["s16", "s11", "s10", "s17", "s31", "s23"]
 },
 {
   id: "ajloun", name: "Ajloun", ar: "عجلون", tag: "The Green Heart of Jordan",
@@ -1006,7 +1039,7 @@ const CH = [
     ["Wild black iris, orchids and tulips grow in the Ajloun forest.", "s22"]
   ],
   gallery: [["ajG1", "Conifers on the Ajloun hills."], ["ajG2", "The town from the castle roof."], ["ajG3", "Limestone walls above the valley."]],
-  sources: ["s18", "s19", "s20", "s21", "s22", "s17", "s23"]
+  sources: ["s18", "s19", "s20", "s21", "s22", "s17", "s32", "s37", "s23"]
 }
 ];
 
@@ -2313,6 +2346,54 @@ ru:{name:"Владелец",namePh:"Ваше имя",share:"Поделиться
  Object.assign(XUI.ar,{about:"الموضوع",igNote:"إنستغرام لا يتيح المشاركة برابط مباشر، لذلك نسخنا الرابط لك: الصقه في القصة أو في البايو.",booksNote:"كتب لمؤرخين وعلماء آثار ننصح بها لمن يحب أن يقرأ أكثر. هي قراءات عامة عن الأردن، أما معلومات كل فصل فمصادرها في القائمة التالية."});
 })();
 
+/* ---- v5: Arabic written for Arabic readers, not translated ---- */
+(function(){
+ Object.assign(TR.ar.ui,{
+  edEye:"كلمة العدد",
+  edH1:"الأردن،",
+  edH2:"كتابٌ من حجرٍ مفتوح.",
+  edQ:["يا ضيفَنا لو زرتَنا لوجدتَنا ... نحنُ الضيوفُ وأنتَ ربُّ المنزلِ","من قديم الشعر العربي في إكرام الضيف"],
+  edP1:"في الأردن لا تحتاج إلى خيالٍ كي ترى التاريخ؛ يكفي أن تمشي. على طريقٍ واحد تمرّ بمدينةٍ رومانية ما زالت أعمدتها واقفة، وقلعةٍ أيوبية تطلّ من بين أشجار البلوط، وأخفضِ شاطئٍ على وجه الأرض، وعاصمةٍ نحتها الأنباط في الصخر قبل ألفي عام، وصحراءَ نقش أهلُها على صخورها قبل أن يعرف العالمُ الورق.",
+  edP2:"رتّبنا هذا العدد في ستة فصول، لكل وجهةٍ فصل. نبدأ كل فصل بحكاية المكان كما وثّقتها اليونسكو ودائرة الآثار العامة والمراجع المعتمدة، ثم نأخذك إلى معالمه، ونختم بما نقترحه عليك لتعيشه كما يعيشه أهله. وحيث يكون الكلام رأياً لا معلومة، نقول ذلك صراحة.",
+  edP3:"هلا والله… البيت بيتك.",
+  sub:"ست وجهات، وألف حكاية، وبلدٌ واحد يستحق الرحلة.",
+  closeH:"الحكايات هنا أقدم من الطرق… فتعالَ واقرأها بنفسك."
+ });
+ const C=TR.ar.ch;
+ const Q=[
+  ["مدينةٌ ورديّةٌ حمراء، عمرُها نصفُ عمرِ الزمن","جون وليام بيرغن، قصيدة «البتراء» (1845)"],
+  ["واسعٌ، يتردّد فيه الصدى، جليلٌ جلالاً سماويّاً","ت. إ. لورنس عن رم، «أعمدة الحكمة السبعة»"],
+  ["جرش: هذا اسم مدينةٍ عظيمةٍ كانت، وهي الآن خراب","ياقوت الحموي، «معجم البلدان» (القرن الثالث عشر)"],
+  ["كان حمّاماً طريفاً… لم نستطع أن نغرق","مارك توين، «الأبرياء في الخارج» (1869)"],
+  ["عمّان: بلدٌ في طرف الشام، وكانت قصبةَ أرض البلقاء","ياقوت الحموي، «معجم البلدان» (القرن الثالث عشر)"],
+  ["كان في مكانها ديرٌ قديم يسكنه نصرانيّ اسمه عجلون، فهُدم وبقيت القلعة مكانه، فسُمّيت باسم الراهب","ابن شدّاد، «الأعلاق الخطيرة» (القرن الثالث عشر)"]
+ ];
+ const I=[
+  ["لا تكشف البتراء وجهها دفعةً واحدة. تمشي في السيق والصخر يعلو على جانبيك حتى لا يبقى من السماء إلا خيطٌ رفيع، وبعد أكثر من كيلومتر ينفرج الممرّ فجأة، فتقف أمامك الخزنة بلونها الورديّ، وأعمدتها منحوتةٌ في الجبل نفسه لا مبنيّةٌ عليه.",
+   "هنا كانت عاصمة الأنباط، عربٍ أثروا من قوافل البخور والتوابل التي عبرت هذه الصحراء، فشقّوا القنوات وجمعوا ماء المطر ونحتوا مدينتهم في الصخر. ومنذ أن اختيرت في السابع من تموز 2007 بين عجائب الدنيا السبع الجديدة صارت البتراء أشهر ما يعرفه العالم عن الأردن، لكنها عند الأردنيين أكثر من صورة على بطاقة بريدية: إنها الشاهد على أن هذه الأرض كانت ملتقى طرق العالم القديم منذ أكثر من ألفي عام."],
+  ["في أقصى الجنوب تنبسط الأرض رملاً أحمر، وتقوم الجبال من الرمل وحيدةً كأنها سفنٌ راسية، نحتت الريح سفوحها، وبينها أوديةٌ واسعة لا يحدّها إلا الأفق. هذا وادي رم، وكل ما يقال عن اتساعه وصمته صحيح.",
+   "مرّ به لورنس مع قوات الثورة العربية الكبرى، وكتب عنه في «أعمدة الحكمة السبعة» واحدةً من أشهر صفحاته. وأدرجته اليونسكو موقعاً طبيعياً وثقافياً معاً: طبيعياً بأقواسه وجروفه وكهوفه، وثقافياً بآلاف النقوش والرسوم التي تركها من عاشوا هنا على مدى اثني عشر ألف عام. وما زال بدو رم يستقبلون ضيوفهم بالقهوة تحت بيت الشَّعر، كما فعل أجدادهم."],
+  ["أغلب المدن القديمة لم يبقَ منها إلا حجارةٌ متناثرة، أما جرش فبقي مخطّطها كاملاً تقريباً. تدخل من تحت قوس هادريان، وتعبر الساحة البيضاوية بين أعمدتها، ثم تمشي في شارع الأعمدة وما زالت آثار عجلات العربات محفورةً في بلاطه.",
+   "سمّاها الإغريق والرومان جراسا، وعدّوها من مدن الديكابوليس العشر، ويسمّيها كثيرون اليوم «بومبي الشرق». وفي كل صيف يعود الصوت إلى مسارحها مع مهرجان جرش للثقافة والفنون، الذي انطلق عام 1981، فتلتقي على مدرّجاتها الأغنية الأردنية والعربية بالشعر والدبكة تحت أعمدة عمرها ألفا عام."],
+  ["ينحدر الطريق من عمّان قرابة ساعة، فتمرّ بلافتة «مستوى سطح البحر» وتواصل النزول. في الأسفل هواءٌ دافئ كثيف، وضوءٌ فضّي، وماءٌ ساكن حتى ليبدو الشاطئ المقابل معلّقاً فوقه.",
+   "يسمّيه الناس هنا أيضاً «بحر لوط». هو أخفض مسطّح مائي على سطح الأرض، يصبّ فيه نهر الأردن ولا يخرج منه ماءٌ إلا بالتبخّر، فاشتدّت ملوحته حتى لا يعيش فيه شيء تقريباً، ولا يغرق فيه أحد. وعلى مقربة من طرفه الشمالي يقع المغطس، موقع عماد السيد المسيح على الضفة الشرقية لنهر الأردن، وقد أدرجته اليونسكو في قائمة التراث العالمي عام 2015."],
+  ["عمّان مدينة جبال، وأفضل طريقة لفهمها أن تصعد أحدها. من جبل القلعة ترى البيوت الحجرية البيضاء تنحدر على السفوح، والمآذن، والمدرّج الروماني في الجهة المقابلة، وأبراج الزجاج في غرب المدينة.",
+   "كل شيء في عمّان قائم فوق ما هو أقدم منه: ربّة عمّون، ثم فيلادلفيا الإغريقية والرومانية، ثم «قصبة البلقاء» كما سمّاها ياقوت الحموي، حتى صارت عام 1921 عاصمة إمارة شرق الأردن. وتحت القلعة وسط البلد، حيث المسجد الحسيني الكبير والأسواق القديمة ورائحة القهوة والكنافة، وحيث يبدأ كثير من الأردنيين نهارهم بصحن حمّص ورغيف ساخن."],
+  ["إلى الشمال الغربي من عمّان يتغيّر لون البلاد. يصعد الطريق بين أشجار البلوط والبطم والقيقب، وكروم الزيتون مدرّجةٌ على السفوح، وفي الربيع تمتلئ جنبات الطريق بالأزهار. هذا هو الأردن الأخضر الذي لا يتوقّعه من يظنّ البلد صحراء فقط.",
+   "على أعلى قمّة تقف قلعة الربض، بناها عزّ الدين أسامة أحد قادة صلاح الدين لحماية المنطقة من الصليبيين، ويروي ابن شدّاد أنها قامت مكان ديرٍ قديم فسُمّيت باسم راهبه. وعلى مقربة منها تلّ مار إلياس، الذي تقول التقاليد إنه موطن النبي إلياس، وحولها غابةٌ محمية صارت منذ عام 2025 محمية محيط حيوي معترفاً بها من اليونسكو."]
+ ];
+ C.forEach((c,i)=>{c.quote=Q[i];c.intro=I[i];});
+})();
+const FXC={
+ en:{h:"Currency converter",sub:"Convert between the Jordanian dinar and your currency.",amount:"Amount",from:"From",to:"To",swap:"Swap currencies",rate:"1 {a} = {r} {b}",upd:"rates of {d}",note:"Indicative daily rate; banks and exchange offices apply their own rates.",load:"Loading today’s rates…",off:"This currency is unavailable right now. Please try again later.",peg:"live rates unavailable, showing the dinar’s fixed dollar rate"},
+ ar:{h:"محوّل العملات",sub:"حوّل بين الدينار الأردني وعملة بلدك.",amount:"المبلغ",from:"من",to:"إلى",swap:"تبديل العملتين",rate:"1 {a} = {r} {b}",upd:"أسعار {d}",note:"سعر استرشادي يُحدَّث يومياً، وللبنوك ومحلات الصرافة أسعارها الخاصة.",load:"جارٍ تحميل أسعار اليوم…",off:"هذه العملة غير متاحة الآن، حاول لاحقاً.",peg:"تعذّر جلب الأسعار، ويظهر سعر الدينار الثابت مقابل الدولار"},
+ fr:{h:"Convertisseur de devises",sub:"Convertissez entre le dinar jordanien et votre devise.",amount:"Montant",from:"De",to:"Vers",swap:"Inverser les devises",rate:"1 {a} = {r} {b}",upd:"cours du {d}",note:"Taux indicatif quotidien ; banques et bureaux de change appliquent leurs propres taux.",load:"Chargement des cours du jour…",off:"Cette devise est indisponible pour le moment. Réessayez plus tard.",peg:"cours en direct indisponibles, taux fixe du dinar face au dollar affiché"},
+ de:{h:"Währungsrechner",sub:"Rechnen Sie zwischen Jordanischem Dinar und Ihrer Währung um.",amount:"Betrag",from:"Von",to:"Nach",swap:"Währungen tauschen",rate:"1 {a} = {r} {b}",upd:"Kurse vom {d}",note:"Täglicher Richtkurs; Banken und Wechselstuben verwenden eigene Kurse.",load:"Tageskurse werden geladen…",off:"Diese Währung ist gerade nicht verfügbar. Bitte später erneut versuchen.",peg:"keine Live-Kurse, fester Dinar-Dollar-Kurs angezeigt"},
+ it:{h:"Convertitore di valuta",sub:"Converti tra il dinaro giordano e la tua valuta.",amount:"Importo",from:"Da",to:"A",swap:"Inverti valute",rate:"1 {a} = {r} {b}",upd:"cambi del {d}",note:"Cambio indicativo giornaliero; banche e cambiavalute applicano tassi propri.",load:"Caricamento dei cambi di oggi…",off:"Questa valuta non è disponibile ora. Riprova più tardi.",peg:"cambi in tempo reale non disponibili, mostrato il cambio fisso dinaro-dollaro"},
+ es:{h:"Conversor de divisas",sub:"Convierte entre el dinar jordano y tu moneda.",amount:"Importe",from:"De",to:"A",swap:"Intercambiar monedas",rate:"1 {a} = {r} {b}",upd:"cambio del {d}",note:"Tipo indicativo diario; bancos y casas de cambio aplican sus propios tipos.",load:"Cargando el cambio de hoy…",off:"Esta moneda no está disponible ahora. Inténtalo más tarde.",peg:"sin cambio en directo, se muestra el tipo fijo del dinar frente al dólar"},
+ ru:{h:"Конвертер валют",sub:"Пересчёт между иорданским динаром и вашей валютой.",amount:"Сумма",from:"Из",to:"В",swap:"Поменять валюты",rate:"1 {a} = {r} {b}",upd:"курс на {d}",note:"Ориентировочный дневной курс; банки и обменники применяют свои курсы.",load:"Загружаем курсы на сегодня…",off:"Эта валюта сейчас недоступна. Попробуйте позже.",peg:"нет актуальных курсов, показан фиксированный курс динара к доллару"}
+};
+
 </script>
 <script>
 (function(){
@@ -2501,11 +2582,60 @@ const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}<
 const ESS_IC=["pass","coin","route","sun","clock","shield"], ESS_SRC=[["s25"],["s29","s28"],["s28"],["s24"],["s27","s26"],["s30"]];
 const CARD={"dead-sea":"dHero"};
 const JUMP={en:["Destinations","Essentials","Plan a trip","Map"],ar:["الوجهات","قبل السفر","خطّط رحلتك","الخريطة"],fr:["Destinations","L’essentiel","Planifier","Carte"],de:["Reiseziele","Kompakt","Reise planen","Karte"],it:["Destinazioni","L’essenziale","Pianifica","Mappa"],es:["Destinos","Lo esencial","Planificar","Mapa"],ru:["Направления","Главное","Маршрут","Карта"]};
+
+const FXCUR=["JOD","USD","EUR","GBP","SAR","AED","KWD","QAR","BHD","OMR","EGP","TRY","CHF","CAD","AUD","JPY","CNY","INR","RUB"];
+const FXDEF={en:"USD",ar:"USD",fr:"EUR",de:"EUR",it:"EUR",es:"EUR",ru:"RUB"};
+const FX3=["JOD","KWD","BHD","OMR"];
+let FXR=null,FXT=0,fxTried=false,fxSel=null;
+const fxLoc=()=>lang==="ar"?"ar-JO-u-nu-latn":lang;
+function fxName(c){try{return new Intl.DisplayNames([fxLoc()],{type:"currency"}).of(c);}catch(e){return c;}}
+function fxBox(){
+  const F=FXC[lang]||FXC.en, sel=fxSel||["JOD",FXDEF[lang]||"USD",100];
+  const opts=v=>FXCUR.map(c=>`<option value="${c}" ${c===v?"selected":""}>${c} · ${esc(fxName(c))}</option>`).join("");
+  return `<div class="fxc rv" id="fxc">
+    <div class="fxc-h">${ico("coin")}<div><h3>${esc(F.h)}</h3><p>${esc(F.sub)}</p></div></div>
+    <div class="fxc-row">
+      <label>${esc(F.amount)}<input id="fxAmt" type="number" inputmode="decimal" min="0" step="any" value="${sel[2]}"></label>
+      <label>${esc(F.from)}<select id="fxFrom">${opts(sel[0])}</select></label>
+      <button type="button" id="fxSwap" title="${esc(F.swap)}" aria-label="${esc(F.swap)}"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></button>
+      <label>${esc(F.to)}<select id="fxTo">${opts(sel[1])}</select></label>
+    </div>
+    <output id="fxOut" class="fxc-out" aria-live="polite">${esc(F.load)}</output>
+    <p class="fxc-rate" id="fxRate"></p>
+    <p class="fxc-note">${esc(F.note)} <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p>
+  </div>`;
+}
+async function fxLoad(){
+  let c=null;try{c=JSON.parse(localStorage.getItem("jordan-fx")||"null");}catch(e){}
+  if(c&&Date.now()-c.t<6*3600e3){FXR=c.r;FXT=c.u;return;}
+  try{const r=await fetch("https://open.er-api.com/v6/latest/JOD");const j=await r.json();
+    if(j&&j.result==="success"&&j.rates){FXR=j.rates;FXT=(j.time_last_update_unix||0)*1000;try{localStorage.setItem("jordan-fx",JSON.stringify({t:Date.now(),r:FXR,u:FXT}));}catch(e){}return;}}catch(e){}
+  if(c){FXR=c.r;FXT=c.u;}
+}
+function fxInit(){
+  const box=document.getElementById("fxc"); if(!box) return;
+  const F=FXC[lang]||FXC.en, amt=$("#fxAmt"), fr=$("#fxFrom"), to=$("#fxTo"), out=$("#fxOut"), rt=$("#fxRate");
+  const money=(x,c)=>{try{return new Intl.NumberFormat(fxLoc(),{style:"currency",currency:c,currencyDisplay:"code",maximumFractionDigits:FX3.includes(c)?3:2}).format(x);}catch(e){return x.toFixed(2)+" "+c;}};
+  const calc=()=>{
+    fxSel=[fr.value,to.value,amt.value];
+    const R=FXR||{JOD:1,USD:1/0.709};
+    const a=Math.max(0,parseFloat(amt.value)||0), f=fr.value, t=to.value;
+    if(!R[f]||!R[t]){out.textContent=F.off;out.classList.add("err");rt.textContent="";return;}
+    out.classList.remove("err");
+    out.textContent=`${money(a,f)} = ${money(a/R[f]*R[t],t)}`;
+    const one=new Intl.NumberFormat(fxLoc(),{maximumFractionDigits:4}).format(R[t]/R[f]);
+    rt.textContent=F.rate.replace("{a}",f).replace("{r}",one).replace("{b}",t)+(FXR&&FXT?" · "+F.upd.replace("{d}",new Date(FXT).toLocaleDateString(fxLoc(),{day:"numeric",month:"long",year:"numeric"})):"")+(FXR?"":" · "+F.peg);
+  };
+  [amt,fr,to].forEach(el=>el.addEventListener("input",calc));
+  $("#fxSwap").onclick=()=>{const v=fr.value;fr.value=to.value;to.value=v;calc();};
+  if(FXR||fxTried)calc(); else fxLoad().then(()=>{fxTried=true;if(document.getElementById("fxc")===box)calc();});
+}
 function essentials(){
   const E=ESS[lang]||ESS.en;
   return `<section class="sec wrap" id="essentials">
     <div class="sec-head rv"><p class="eyebrow">${esc(E.eye)}</p><h2>${esc(E.h)}</h2><p class="kind">${esc(E.kind)}</p></div>
     <div class="ess">${E.items.map((it,k)=>`<article class="ess-i rv${k===5?" warn":""}" style="--d:${k%3*70}ms">${ico(ESS_IC[k])}<h3>${esc(it[0])}</h3><p>${esc(it[1])}</p><p class="refs">${cite(ESS_SRC[k])}</p></article>`).join("")}</div>
+    ${fxBox()}
   </section>`;
 }
 function home(){
@@ -2531,6 +2661,7 @@ function home(){
       <div class="txt rv">
         <p class="eyebrow">${esc(T("edEye"))}</p>
         <h2 style="margin:.3em 0 .5em">${esc(T("edH1"))} <em class="ital">${esc(T("edH2"))}</em></h2>
+        ${lang==="ar"&&TR.ar.ui.edQ?`<blockquote class="edq"><p>${TR.ar.ui.edQ[0].split(" ... ").map(esc).join("<br>")}</p><cite>${esc(TR.ar.ui.edQ[1])}</cite></blockquote>`:""}
         <p>${esc(T("edP1"))}</p>
         <p>${esc(T("edP2"))}</p>
         <p class="ital" style="font-size:1.5rem;color:var(--terra);margin-top:1em">${esc(T("edP3"))}</p>
@@ -2604,7 +2735,7 @@ function chapter(i){
 
   <section class="sec wrap" id="intro">
     <div class="intro ${i%2?"flip":""}">
-      <blockquote class="pull rv">“${esc(c.quote[0])}”<cite>${esc(c.quote[1])}</cite></blockquote>
+      <blockquote class="pull rv">${lang==="ar"?"«"+esc(c.quote[0])+"»":"“"+esc(c.quote[0])+"”"}<cite>${esc(c.quote[1])}</cite></blockquote>
       <div class="lead rv"><p class="eyebrow" style="margin-bottom:1.4em">${esc(T("chapter"))} ${pad(i+1)} · ${esc(T("intro"))}</p>${c.intro.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
     </div>
   </section>
@@ -2716,6 +2847,7 @@ function go(){ if(reduce||current===null){render();return;} view.classList.add("
 addEventListener("hashchange",go);
 
 function wire(){
+  fxInit();
   $$("[data-scroll]",view).forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const t=document.getElementById(b.dataset.scroll);if(t)t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});}));
   const link=(id,on)=>$$(`[data-id="${id}"]`,view).forEach(el=>el.classList.toggle("on",on));
   $$("[data-id]",view).forEach(el=>{["mouseenter","focus"].forEach(ev=>el.addEventListener(ev,()=>link(el.dataset.id,true)));["mouseleave","blur"].forEach(ev=>el.addEventListener(ev,()=>link(el.dataset.id,false)));});
