@@ -875,6 +875,51 @@ footer{border-top:1px solid var(--hair)}
 .totop{background:var(--night)!important;border:1px solid var(--hair)!important;color:var(--gold2)!important}
 
 @media(prefers-reduced-motion:reduce){.mq-t{animation:none}#curtain,#luxIntro{display:none!important}}
+
+/* v12 · bold headings + essentials as travel tickets */
+h1,h2,h3{font-weight:600}
+.home-title,.ch-title{font-weight:500}
+.sec-head h2,.ed h2,.closing h2,.cmp-side h2{font-weight:600}
+[lang="ar"] h1,[lang="ar"] h2,[lang="ar"] h3,[lang="ar"] .ch-title,[lang="ar"] .sec-head h2,[lang="ar"] .ed h2,[lang="ar"] .closing h2,[lang="ar"] .cmp-side h2,[lang="ar"] .dcard h3,[lang="ar"] .lm-grid .lmk h3,[lang="ar"] .ess-i h3,[lang="ar"] .exp h3,[lang="ar"] .fxc-h h3,[lang="ar"] .pull,[lang="ar"] .edq p{font-weight:700!important}
+
+.ess{display:grid;gap:22px;grid-template-columns:repeat(3,1fr)}
+.ess-i{--notch:11px;--stub:64px;position:relative;display:flex;flex-direction:column;gap:12px;padding:26px 26px calc(var(--stub) + 18px);background:#FBF8F2;border:0!important;border-radius:18px;
+  box-shadow:0 1px 0 rgba(37,37,34,.05),0 24px 44px -30px rgba(37,37,34,.45);
+  -webkit-mask:radial-gradient(circle var(--notch) at left 0 bottom var(--stub),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--notch) at right 0 bottom var(--stub),#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle var(--notch) at left 0 bottom var(--stub),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--notch) at right 0 bottom var(--stub),#0000 98%,#000) right/51% 100% no-repeat;
+  transition:translate .6s var(--ease-lux),box-shadow .6s var(--ease-lux)}
+.ess-i::before{content:"";position:absolute;inset:0;border-radius:18px;border:1px solid rgba(183,154,98,.35);pointer-events:none;transition:border-color .4s ease}
+.ess-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.ess-ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--night);color:var(--gold2);box-shadow:0 0 0 1px var(--gold),0 0 0 6px #FBF8F2,0 0 0 7px rgba(183,154,98,.35);transition:background .4s ease,color .4s ease}
+.ess-ic .ico{width:26px!important;height:26px!important;color:inherit!important;stroke-width:1.5}
+.ess-n{font-family:"Playfair Display",Georgia,serif;font-size:2.6rem;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(183,154,98,.7);font-variant-numeric:lining-nums}
+.ess-i h3{font-size:clamp(1.35rem,1.8vw,1.65rem)!important;margin:0!important;line-height:1.25}
+.ess-i p{margin:0;font-size:.95rem;line-height:1.7;color:#4a463e}
+.ess-stub{position:absolute;left:0;right:0;bottom:0;height:var(--stub);display:flex;align-items:center;gap:8px;padding:0 24px;border-top:1.5px dashed rgba(183,154,98,.55);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.ess-stub::-webkit-scrollbar{display:none}
+.ess-stub a{flex:none;font-size:.74rem;font-weight:600;text-decoration:none;color:var(--night);background:rgba(183,154,98,.16);border:1px solid rgba(183,154,98,.45);border-radius:99px;padding:6px 12px;transition:background .3s ease,color .3s ease}
+.ess-stub a::after{content:" ↗\fe0e";color:var(--gold)}
+.ess-stub a:hover{background:var(--night);color:var(--ivory)}
+.ess-i.warn{background:var(--night);color:var(--ivory)}
+.ess-i.warn p{color:#d9d2c3}
+.ess-i.warn h3{color:var(--ivory)}
+.ess-i.warn .ess-ic{background:var(--gold2);color:var(--night);box-shadow:0 0 0 1px var(--gold2),0 0 0 6px var(--night),0 0 0 7px rgba(210,181,123,.45)}
+.ess-i.warn .ess-stub a{color:var(--ivory);background:rgba(210,181,123,.12)}
+.ess-i.warn .ess-stub a:hover{background:var(--gold2);color:var(--night)}
+.ess-i.warn::before{border-color:rgba(210,181,123,.4)}
+@media(hover:hover){.ess-i:hover{translate:0 -6px;box-shadow:0 1px 0 rgba(37,37,34,.05),0 34px 60px -30px rgba(37,37,34,.55)}
+  .ess-i:hover::before{border-color:var(--gold)}
+  .ess-i:not(.warn):hover .ess-ic{background:var(--gold2);color:var(--night)}}
+.ess-dots{display:none}
+@media(max-width:1000px) and (min-width:700px){.ess{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:699px){
+  .ess{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:86%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut) * -1);padding:6px var(--gut) 26px;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .ess::-webkit-scrollbar{display:none}
+  .ess-i{scroll-snap-align:start}
+  .ess-dots{display:flex;justify-content:center;gap:8px;margin-top:2px}
+  .ess-dots i{width:6px;height:6px;border-radius:99px;background:rgba(183,154,98,.4);transition:width .4s var(--ease-lux),background .3s}
+  .ess-dots i.on{width:22px;background:var(--gold)}
+}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
@@ -2470,7 +2515,7 @@ const FX=(function(){
    <a class="teaser" href="#passport"><span class="eyebrow">${esc(U("passport"))}</span><h3>${esc(U("passH"))}</h3><p>${esc(U("passSub"))}</p><div class="teaser-stamps">${["maan","aqaba","deadsea","ajloun"].map(s=>stampSVG(s)).join("")}</div></a></div></section>`;}
  function chapterExtras(ci){const c=CH[ci],sid=CHSTAMP[c.id];const S=c.landmarks;
   return `<section class="sec wrap" id="lmmap"><div class="sec-head rv"><p class="eyebrow">${esc(U("mapH"))}</p><h2>${esc(window.__cname(ci))}</h2><p class="kind">${esc(U("mapNote"))}</p></div>
-   <div class="lmgrid"><div class="lmmap" id="lmMap"></div><ol class="lmlist">${S.map((l,k)=>`<li><button data-k="${k}"><span class="mk">${k+1}</span>${esc(window.__lmName(ci,k))}</button><a href="${gmaps(PTS[c.id][k])}" target="_blank" rel="noopener">${esc(U("directions"))} ↗</a></li>`).join("")}</ol></div></section>
+   <div class="lmgrid"><div class="lmmap" id="lmMap"></div><ol class="lmlist">${S.map((l,k)=>`<li><button data-k="${k}"><span class="mk">${k+1}</span>${esc(window.__lmName(ci,k))}</button><a href="${gmaps(PTS[c.id][k])}" target="_blank" rel="noopener">${esc(U("directions"))} ↗︎</a></li>`).join("")}</ol></div></section>
    <section class="sec wrap" id="stamp"><div class="stampbox rv"><div>${stampSVG(sid)}</div><div><p class="eyebrow">${esc(U("passport"))}</p><h2>${esc(U("yourStamp"))}</h2><p class="fx-note">${esc(U("stampHow"))}</p>
    <div class="qrwrap"><div id="qr" aria-hidden="true"></div><div><a class="stamplink" href="#stamp-${sid}-${STAMP_KEY[sid]}">${esc(U("stampLink"))} →</a><br><a href="#passport">${esc(U("view"))}</a></div></div></div></div></section>`;}
 
@@ -2494,12 +2539,12 @@ const FX=(function(){
      document.querySelectorAll(".mk").forEach(e=>e.classList.remove("on"));const e=mk[gid].getElement();if(e)e.querySelector(".mk").classList.add("on");
      m.flyTo(g.ll,9,{duration:.8});const sid=g.id;
      document.getElementById("govCard").innerHTML=`<p class="eyebrow">${esc(g.n[ar()])} · ${esc(U("top"))}</p><h3>${esc(g.p[ar()])}</h3><p>${esc(g.d[ar()])}</p>
-      <p class="pw">${esc(U("alsoTxt"))}: ${esc(g.also[ar()])}</p><div class="gc-row">${stampSVG(sid)}<div>${g.ch?`<a class="btn" href="#${g.ch}">${esc(U("open"))}</a><br>`:""}<a href="${gmaps(g.ll)}" target="_blank" rel="noopener">${esc(U("directions"))} ↗</a></div></div>`;}
+      <p class="pw">${esc(U("alsoTxt"))}: ${esc(g.also[ar()])}</p><div class="gc-row">${stampSVG(sid)}<div>${g.ch?`<a class="btn" href="#${g.ch}">${esc(U("open"))}</a><br>`:""}<a href="${gmaps(g.ll)}" target="_blank" rel="noopener">${esc(U("directions"))} ↗︎</a></div></div>`;}
     document.querySelectorAll(".govlist button").forEach(b=>b.onclick=()=>show(b.dataset.g));
     show(window.__govFocus||"maan");if(window.__govFocus){document.getElementById("map").scrollIntoView();window.__govFocus=null;}});}
   const ci=CH.findIndex(c=>c.id===id);
   if(ci>=0){leafletReady(()=>{L_=window.L;const el=document.getElementById("lmMap");if(!el)return;const pts=PTS[id];const m=base(el,pts[0],14);
-    const mks=pts.map((ll,k)=>L_.marker(ll,{icon:pin(k+1)}).addTo(m).bindPopup(`<b>${esc(window.__lmName(ci,k))}</b><br><a href="${gmaps(ll)}" target="_blank" rel="noopener">${esc(U("directions"))} ↗</a>`));
+    const mks=pts.map((ll,k)=>L_.marker(ll,{icon:pin(k+1)}).addTo(m).bindPopup(`<b>${esc(window.__lmName(ci,k))}</b><br><a href="${gmaps(ll)}" target="_blank" rel="noopener">${esc(U("directions"))} ↗︎</a>`));
     m.fitBounds(L_.latLngBounds(pts).pad(.25));
     document.querySelectorAll(".lmlist button").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;m.flyTo(pts[k],16,{duration:.7});mks[k].openPopup();});});
    const q=document.getElementById("qr");if(q&&window.QRCode){new QRCode(q,{text:stampLink(CHSTAMP[id]),width:112,height:112,colorDark:"#252522",colorLight:"#F5F0E6"});}}
@@ -2803,9 +2848,9 @@ function img(key,w,eager,o){const d=IMG[key];o=o||{};
   const src=ws.reduce((p,c)=>Math.abs(c-w)<Math.abs(p-w)?c:p,ws[0]);
   return `<img src="${fileUrl(d[0],src)}" srcset="${ws.map(b=>fileUrl(d[0],b)+" "+b+"w").join(", ")}" sizes="${sizes}" alt="${esc(d[3])}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async" onerror="imgFail(this)">`;}
 function credit(key){return "";const d=IMG[key];
-  return `<a class="credit" href="${pageUrl(d[0])}" target="_blank" rel="noopener">${T("photo")}: ${esc(d[1]||T("contributor"))}${d[2]?" · "+d[2]:""} · Wikimedia Commons ↗</a>`;}
+  return `<a class="credit" href="${pageUrl(d[0])}" target="_blank" rel="noopener">${T("photo")}: ${esc(d[1]||T("contributor"))}${d[2]?" · "+d[2]:""} · Wikimedia Commons ↗︎</a>`;}
 window.imgFail=function(el){const box=el.closest("figure,.fr,.cover");if(box){box.classList.add("noimg");box.dataset.msg=T("noimg");}el.remove();};
-const cite=ids=>ids.map(id=>`<a href="${SRC[id][2]}" target="_blank" rel="noopener">${esc(SRC[id][0])} ↗</a>`).join("");
+const cite=ids=>ids.map(id=>`<a href="${SRC[id][2]}" target="_blank" rel="noopener">${esc(SRC[id][0])} ↗︎</a>`).join("");
 
 /* ---------- static navigation ---------- */
 const routes=["home",...CH.map(c=>c.id),"plan","passport","sources"];
@@ -2920,7 +2965,12 @@ function essentials(){
   const E=ESS[lang]||ESS.en;
   return `<section class="sec wrap" id="essentials">
     <div class="sec-head rv"><p class="eyebrow">${esc(E.eye)}</p><h2>${esc(E.h)}</h2><p class="kind">${esc(E.kind)}</p></div>
-    <div class="ess">${E.items.map((it,k)=>`<article class="ess-i rv${k===5?" warn":""}" style="--d:${k%3*70}ms">${ico(ESS_IC[k])}<h3>${esc(it[0])}</h3><p>${esc(it[1])}</p><p class="refs">${cite(ESS_SRC[k])}</p></article>`).join("")}</div>
+    <div class="ess" data-lenis-prevent>${E.items.map((it,k)=>`<article class="ess-i rv${k===5?" warn":""}" style="--d:${k%3*70}ms">
+        <div class="ess-top"><span class="ess-ic">${ico(ESS_IC[k])}</span><span class="ess-n">${pad(k+1)}</span></div>
+        <h3>${esc(it[0])}</h3><p>${esc(it[1])}</p>
+        <div class="ess-stub">${ESS_SRC[k].map(id=>`<a href="${SRC[id][2]}" target="_blank" rel="noopener">${esc(SRC[id][0])}</a>`).join("")}</div>
+      </article>`).join("")}</div>
+    <div class="ess-dots" aria-hidden="true">${E.items.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div>
     ${fxBox()}
   </section>`;
 }
@@ -3032,7 +3082,7 @@ function chapter(i){
 
   <section class="sec wrap" id="notes" style="padding-top:0">
     <div class="sec-head rv"><p class="eyebrow">${esc(T("notesEye"))}</p><h2>${esc(T("notesH"))}</h2><p class="kind">${esc(T("notesKind"))}</p></div>
-    <dl class="glance">${c.notes.map((v,k)=>`<div class="rv" style="--d:${k%3*60}ms">${ico(NICO[k])}<dt>${esc(nk[k])}</dt><dd>${esc(v)}${k===5?` <a href="${SRC.s23[2]}" target="_blank" rel="noopener">${esc(T("fees"))} ↗</a>`:""}</dd></div>`).join("")}</dl>
+    <dl class="glance">${c.notes.map((v,k)=>`<div class="rv" style="--d:${k%3*60}ms">${ico(NICO[k])}<dt>${esc(nk[k])}</dt><dd>${esc(v)}${k===5?` <a href="${SRC.s23[2]}" target="_blank" rel="noopener">${esc(T("fees"))} ↗︎</a>`:""}</dd></div>`).join("")}</dl>
   </section>
 
   ${b.hist==="stats"?`<div class="wrap">${stats}</div>`:""}
@@ -3063,7 +3113,7 @@ function chapter(i){
 
   <section class="sec wrap" id="dyk" style="padding-top:0">
     <div class="sec-head rv"><p class="eyebrow">${esc(T("dykEye"))}</p><h2>${esc(T("dykH"))}</h2></div>
-    <div class="dyk rv">${c.dyk.map((d,k)=>{const s=SRC[b.dyk[k][1]];return `<article><b aria-hidden="true">${k+1}</b><p>${esc(d)}</p><a href="${s[2]}" target="_blank" rel="noopener">${esc(T("source"))}: ${esc(s[0])} ↗</a></article>`;}).join("")}</div>
+    <div class="dyk rv">${c.dyk.map((d,k)=>{const s=SRC[b.dyk[k][1]];return `<article><b aria-hidden="true">${k+1}</b><p>${esc(d)}</p><a href="${s[2]}" target="_blank" rel="noopener">${esc(T("source"))}: ${esc(s[0])} ↗︎</a></article>`;}).join("")}</div>
   </section>
 
   <section class="sec" id="story" style="padding-top:0">
@@ -3075,7 +3125,7 @@ function chapter(i){
 
   <section class="sec wrap" style="padding-top:0">
     <div class="sec-head rv"><p class="eyebrow">${esc(T("refsEye"))}</p></div>
-    <ul class="chsrc rv">${b.sources.map(id=>`<li><b>${esc(SRC[id][0])}</b> · <a href="${SRC[id][2]}" target="_blank" rel="noopener">${esc(SRC[id][1])} ↗</a></li>`).join("")}</ul>
+    <ul class="chsrc rv">${b.sources.map(id=>`<li><b>${esc(SRC[id][0])}</b> · <a href="${SRC[id][2]}" target="_blank" rel="noopener">${esc(SRC[id][1])} ↗︎</a></li>`).join("")}</ul>
   </section>
   </article>
 
@@ -3108,12 +3158,12 @@ function sources(){
     <div class="sec-head"><p class="eyebrow">02</p><h2>${esc(FX.X("web"))}</h2></div>
     <div class="tblwrap"><table class="tbl">
       <thead><tr>${T("th").map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
-      <tbody>${Object.values(SRC).map(s=>`<tr><td>${esc(s[0])}</td><td lang="en">${esc(s[1])}</td><td>${esc(supp(s[3]))}</td><td><a href="${s[2]}" target="_blank" rel="noopener">${esc(s[2].replace(/^https?:\/\/(www\.)?/,"").split("/")[0])} ↗</a></td></tr>`).join("")}</tbody>
+      <tbody>${Object.values(SRC).map(s=>`<tr><td>${esc(s[0])}</td><td lang="en">${esc(s[1])}</td><td>${esc(supp(s[3]))}</td><td><a href="${s[2]}" target="_blank" rel="noopener">${esc(s[2].replace(/^https?:\/\/(www\.)?/,"").split("/")[0])} ↗︎</a></td></tr>`).join("")}</tbody>
     </table></div>
   </section>
   <section class="sec wrap" style="padding-top:0">
     <div class="sec-head"><p class="eyebrow">${esc(T("photoEye"))}</p><h2>${esc(T("photoH"))}</h2><p style="max-width:66ch;color:var(--mute);font-size:.95rem">${esc(T("photoP"))}</p></div>
-    <ul class="photos">${Object.values(IMG).map(d=>`<li><a href="${pageUrl(d[0])}" target="_blank" rel="noopener" lang="en">${esc(d[3])} ↗</a>${d[2]?`<br><span style="color:var(--mute)">${esc(d[2])}</span>`:""}</li>`).join("")}</ul>
+    <ul class="photos">${Object.values(IMG).map(d=>`<li><a href="${pageUrl(d[0])}" target="_blank" rel="noopener" lang="en">${esc(d[3])} ↗︎</a>${d[2]?`<br><span style="color:var(--mute)">${esc(d[2])}</span>`:""}</li>`).join("")}</ul>
   </section>
   <nav class="pager"><a href="#ajloun"><small>${AL()} ${esc(T("chapter"))} 06</small><span>${esc(cname(5))}</span></a><a href="#home"><small>${esc(T("ret"))} ${AR()}</small><span>${esc(T("cover"))}</span></a></nav>`;
 }
@@ -3338,6 +3388,8 @@ addEventListener("hashchange",go);
 
 function wire(){
   fxInit(); compassInit();
+  const es=$(".ess",view),ed=$$(".ess-dots i",view);
+  if(es&&ed.length){es.addEventListener("scroll",()=>{const c=es.children[0];if(!c)return;const w=c.getBoundingClientRect().width+14;const k=Math.round(Math.abs(es.scrollLeft)/w);ed.forEach((d,j)=>d.classList.toggle("on",j===k));},{passive:true});}
   $$("[data-scroll]",view).forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const t=document.getElementById(b.dataset.scroll);if(!t)return;if(lenis)lenis.scrollTo(t,{offset:-(t.closest("article")?118:70),duration:1.3});else t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});}));
   const link=(id,on)=>$$(`[data-id="${id}"]`,view).forEach(el=>el.classList.toggle("on",on));
   $$("[data-id]",view).forEach(el=>{["mouseenter","focus"].forEach(ev=>el.addEventListener(ev,()=>link(el.dataset.id,true)));["mouseleave","blur"].forEach(ev=>el.addEventListener(ev,()=>link(el.dataset.id,false)));});
