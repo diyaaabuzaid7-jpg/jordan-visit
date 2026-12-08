@@ -695,6 +695,58 @@ h1,h2,h3,h4{font-weight:400;letter-spacing:-.012em}
 .lang .lcode{display:none;font-size:.66rem;font-weight:600;letter-spacing:.12em;margin-inline-start:6px}
 @media(min-width:1180px){.lang{gap:10px}.lang .lcode{display:inline}.lang button{padding:6px 4px!important}}
 @media(max-width:620px){.lang .lcode{display:inline}.lang-pop .lcode{display:none}}
+
+/* v9 · compass */
+.cmp{display:grid;gap:clamp(30px,5vw,80px);align-items:center}
+@media(min-width:900px){.cmp{grid-template-columns:1fr 1fr}}
+.cmp-dial{max-width:520px;width:100%;justify-self:center}
+.cdial{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 30px 40px rgba(37,37,34,.16))}
+.cdial .ring{fill:none;stroke:var(--ink);stroke-width:1}
+.cdial .ring.o{fill:var(--paper);stroke-width:1.5}
+.cdial .ring.i{stroke:var(--line)}
+.cdial .tk{stroke:var(--mute);stroke-width:1}
+.cdial .tk.b{stroke:var(--ink);stroke-width:2}
+.cdial .cd{font-family:"Playfair Display",Georgia,serif;font-size:22px;text-anchor:middle;fill:var(--ink)}
+.cdial .cd.north{fill:var(--terra)}
+[lang="ar"] .cdial .cd{font-family:"Aref Ruqaa",serif;font-size:26px}
+.cdial .star{fill:var(--panel);stroke:var(--line)}
+.cdial .cmk{cursor:pointer}
+.cdial .cmk circle{fill:var(--paper);stroke:var(--terra);stroke-width:1.5;transition:fill .2s ease}
+.cdial .cmk text{font-size:11px;font-weight:700;text-anchor:middle;fill:var(--terra);font-family:var(--body);pointer-events:none}
+.cdial .cmk.on circle{fill:var(--terra)}.cdial .cmk.on text{fill:var(--paper)}
+.cdial .ndl .n{fill:var(--terra)}.cdial .ndl .s{fill:var(--ink)}
+.cdial .ndl,.cdial .rose{transition:transform .9s cubic-bezier(.34,1.56,.64,1)}
+.gs .cdial .ndl,.gs .cdial .rose{transition:none}
+.cdial .cap{fill:var(--gold)}.cdial .cap2{fill:var(--paper)}
+.cmp-side h2{font-size:clamp(2rem,4.6vw,3.7rem);margin:.2em 0 .35em}
+.cmp-p{color:var(--mute);max-width:52ch}
+.cmp-list{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.cmp-list button{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--line);border-radius:99px;font-size:.9rem;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.cmp-list button .n{font-size:.68rem;color:var(--terra);font-weight:700}
+.cmp-list button:hover{border-color:var(--ink)}
+.cmp-list button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cmp-list button.on .n{color:var(--gold)}
+.cmp-out{border-top:1px solid var(--line);padding-top:18px;margin-bottom:22px}
+.cmp-out b{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(3rem,7vw,5.2rem);line-height:1;color:var(--terra);font-variant-numeric:lining-nums tabular-nums}
+.cmp-out span{font-size:1rem;margin-inline-start:8px;color:var(--mute)}
+.cmp-out p{margin:8px 0 10px;font-size:1rem}
+.cmp-out a{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--terra);text-decoration:none}
+[lang="ar"] .cmp-out a{letter-spacing:0;font-size:.95rem}
+.cmp-live.on{background:var(--ink);color:var(--paper)}
+.cmp-note{font-size:.78rem;color:var(--mute);margin-top:12px}
+/* compass badge on chapter covers */
+.ch-cmp{position:absolute;z-index:3;top:calc(var(--bar) + 22px);inset-inline-start:var(--gut);display:flex;align-items:center;gap:10px;color:var(--ivory);text-decoration:none;font-size:.78rem;letter-spacing:.04em;background:rgba(37,37,34,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(245,240,230,.25);border-radius:99px;padding:5px 14px 5px 5px;transition:background .25s ease}
+[dir="rtl"] .ch-cmp{padding:5px 5px 5px 14px}
+.ch-cmp:hover{background:rgba(37,37,34,.55)}
+.cmini{width:34px;height:34px;flex:none}
+.cmini .ring{fill:rgba(245,240,230,.08);stroke:rgba(245,240,230,.7)}
+.cmini .tk{stroke:rgba(245,240,230,.6);stroke-width:1}
+.cmini .ndl{transform-origin:50px 50px;transform:rotate(var(--b))}
+
+.cmini .n{fill:var(--gold)}.cmini .s{fill:var(--ivory)}.cmini .cap{fill:var(--ivory)}
+@media(max-width:620px){.ch-cmp{font-size:.7rem;top:calc(var(--bar) + 12px)}.cmini{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.cdial .ndl,.cdial .rose{transition:none}}
+@media(max-width:620px){.ch-cmp{max-width:calc(100% - 2 * var(--gut) - 96px)}.ch-cmp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
@@ -2801,6 +2853,8 @@ function home(){
     </div>
   </section>
 
+  ${compassSection()}
+
   <section class="sec wrap closing">
     <div class="orn" aria-hidden="true"><i></i></div>
     <p class="ar rv" lang="ar">أهلاً وسهلاً</p>
@@ -2829,6 +2883,7 @@ function chapter(i){
   <header class="cover">
     ${img(b.hero,1920,true,{cover:1})}
     <div class="ch-num" aria-hidden="true">${pad(i+1)}<small>/ 06</small></div>
+    ${chBadge(i)}
     <div class="cover-in">
       <p class="ch-ar" lang="ar">${b.ar}</p>
       <h1 class="ch-title">${esc(c.name)}</h1>
@@ -2935,6 +2990,97 @@ function sources(){
 }
 
 
+
+/* ---------- compass ---------- */
+const CMP={
+ en:{eye:"The compass",h:"Which way to go?",p:"Pick a destination. The needle turns towards it and gives the straight-line distance from Queen Alia International Airport, where most visitors land. On a phone it can point from where you stand.",from:"from the airport",fromMe:"from you",km:"km",dir:"to the {d}",live:"Point from where I am",liveOn:"Live · hold the phone flat, top pointing ahead",denied:"Location or compass unavailable, so distances are from the airport.",open:"Open the chapter",note:"Your location stays on your device.",card:["N","E","S","W"],dirs:["north","north-east","east","south-east","south","south-west","west","north-west"],badge:"{k} km {d} of the airport"},
+ ar:{eye:"البوصلة",h:"إلى أين تتجه؟",p:"اختر وجهة، فتلتفت الإبرة نحوها وتخبرك بالمسافة بخطٍ مستقيم من مطار الملكة علياء الدولي، حيث يصل معظم الزوار. وعلى الجوال تستطيع أن تجعلها تشير من مكانك أنت.",from:"من المطار",fromMe:"من مكانك",km:"كم",dir:"باتجاه {d}",live:"وجّهها من مكاني",liveOn:"مباشر · أمسك الجوال مستوياً ووجّه أعلاه أمامك",denied:"تعذّر الوصول إلى الموقع أو البوصلة، فالمسافات من المطار.",open:"افتح الفصل",note:"موقعك يبقى على جهازك ولا يُرسل إلى أي مكان.",card:["ش","ق","ج","غ"],dirs:["الشمال","الشمال الشرقي","الشرق","الجنوب الشرقي","الجنوب","الجنوب الغربي","الغرب","الشمال الغربي"],dirsB:["شمال","شمال شرق","شرق","جنوب شرق","جنوب","جنوب غرب","غرب","شمال غرب"],badge:"{k} كم {d} المطار"},
+ fr:{eye:"La boussole",h:"Dans quelle direction ?",p:"Choisissez une destination : l’aiguille se tourne vers elle et indique la distance à vol d’oiseau depuis l’aéroport international Queen Alia, où arrivent la plupart des voyageurs. Sur téléphone, elle peut pointer depuis l’endroit où vous êtes.",from:"depuis l’aéroport",fromMe:"depuis vous",km:"km",dir:"{d}",dirsD:["vers le nord","vers le nord-est","vers l’est","vers le sud-est","vers le sud","vers le sud-ouest","vers l’ouest","vers le nord-ouest"],dirsB:["au nord","au nord-est","à l’est","au sud-est","au sud","au sud-ouest","à l’ouest","au nord-ouest"],live:"Pointer depuis ma position",liveOn:"En direct · téléphone à plat, le haut vers l’avant",denied:"Position ou boussole indisponible : distances depuis l’aéroport.",open:"Ouvrir le chapitre",note:"Votre position reste sur votre appareil.",card:["N","E","S","O"],dirs:["nord","nord-est","est","sud-est","sud","sud-ouest","ouest","nord-ouest"],badge:"{k} km {d} de l’aéroport"},
+ de:{eye:"Der Kompass",h:"Wohin geht es?",p:"Wählen Sie ein Ziel: Die Nadel dreht sich dorthin und zeigt die Luftlinie vom Queen Alia International Airport, wo die meisten Reisenden landen. Auf dem Handy kann sie von Ihrem Standort aus zeigen.",from:"vom Flughafen",fromMe:"von Ihnen",km:"km",dir:"Richtung {d}",live:"Von meinem Standort zeigen",liveOn:"Live · Handy flach halten, Oberkante nach vorn",denied:"Standort oder Kompass nicht verfügbar – Entfernungen ab Flughafen.",open:"Kapitel öffnen",note:"Ihr Standort bleibt auf Ihrem Gerät.",card:["N","O","S","W"],dirs:["Norden","Nordosten","Osten","Südosten","Süden","Südwesten","Westen","Nordwesten"],dirsB:["nördlich","nordöstlich","östlich","südöstlich","südlich","südwestlich","westlich","nordwestlich"],badge:"{k} km {d} des Flughafens"},
+ it:{eye:"La bussola",h:"In che direzione?",p:"Scegli una meta: l’ago si gira verso di lei e indica la distanza in linea d’aria dal Queen Alia International Airport, dove atterra la maggior parte dei viaggiatori. Sul telefono può indicare da dove ti trovi.",from:"dall’aeroporto",fromMe:"da te",km:"km",dir:"verso {d}",live:"Indica da dove sono",liveOn:"Dal vivo · telefono in piano, il lato alto in avanti",denied:"Posizione o bussola non disponibili: distanze dall’aeroporto.",open:"Apri il capitolo",note:"La tua posizione resta sul dispositivo.",card:["N","E","S","O"],dirs:["nord","nord-est","est","sud-est","sud","sud-ovest","ovest","nord-ovest"],badge:"{k} km a {d} dell’aeroporto"},
+ es:{eye:"La brújula",h:"¿Hacia dónde?",p:"Elige un destino: la aguja gira hacia él y muestra la distancia en línea recta desde el aeropuerto internacional Queen Alia, donde aterriza la mayoría de los viajeros. En el móvil puede señalar desde donde estás.",from:"desde el aeropuerto",fromMe:"desde ti",km:"km",dir:"hacia el {d}",live:"Señalar desde donde estoy",liveOn:"En directo · móvil en horizontal, borde superior hacia delante",denied:"Ubicación o brújula no disponibles: distancias desde el aeropuerto.",open:"Abrir el capítulo",note:"Tu ubicación no sale de tu dispositivo.",card:["N","E","S","O"],dirs:["norte","noreste","este","sureste","sur","suroeste","oeste","noroeste"],badge:"{k} km al {d} del aeropuerto"},
+ ru:{eye:"Компас",h:"Куда держать путь?",p:"Выберите место: стрелка повернётся к нему и покажет расстояние по прямой от международного аэропорта Королевы Алии, куда прилетает большинство путешественников. На телефоне она может указывать от того места, где вы стоите.",from:"от аэропорта",fromMe:"от вас",km:"км",dir:"на {d}",live:"Указать от моего места",liveOn:"В реальном времени · держите телефон ровно, верхом вперёд",denied:"Геолокация или компас недоступны, расстояния от аэропорта.",open:"Открыть главу",note:"Ваше местоположение остаётся на устройстве.",card:["С","В","Ю","З"],dirs:["север","северо-восток","восток","юго-восток","юг","юго-запад","запад","северо-запад"],dirsB:["к северу","к северо-востоку","к востоку","к юго-востоку","к югу","к юго-западу","к западу","к северо-западу"],badge:"{k} км {d} от аэропорта"}
+};
+const QAIA=[35.9932,31.7226];
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+function geo(a,b){const [l1,p1]=[rad(a[0]),rad(a[1])],[l2,p2]=[rad(b[0]),rad(b[1])];
+  const y=Math.sin(l2-l1)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(l2-l1);
+  const brg=(deg(Math.atan2(y,x))+360)%360, h=Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin((l2-l1)/2)**2;
+  return {brg,km:2*6371*Math.asin(Math.sqrt(h))};}
+const C8=()=>(CMP[lang]||CMP.en);
+const dirName=(b,w)=>{const T=C8();return (T[w]||T.dirs)[Math.round(b/45)%8];};
+function dialSVG(mini){
+  const L=C8().card, t=[];
+  for(let a=0;a<360;a+=mini?30:5){const big=a%30===0,r1=mini?40:182,r2=mini?(big?34:37):(big?166:174);
+    const x1=50*(mini?1:4)+r1*Math.sin(rad(a)),y1=50*(mini?1:4)-r1*Math.cos(rad(a)),x2=50*(mini?1:4)+r2*Math.sin(rad(a)),y2=50*(mini?1:4)-r2*Math.cos(rad(a));
+    t.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${big?"tk b":"tk"}"/>`);}
+  if(mini) return `<svg viewBox="0 0 100 100" class="cmini" aria-hidden="true"><circle cx="50" cy="50" r="46" class="ring"/>${t.join("")}<g class="ndl"><path d="M50 12 56 50 50 46 44 50Z" class="n"/><path d="M50 88 56 50 50 54 44 50Z" class="s"/></g><circle cx="50" cy="50" r="3.5" class="cap"/></svg>`;
+  const marks=CH.map((c,i)=>{const g=geo(QAIA,c.pos),r=148,x=200+r*Math.sin(rad(g.brg)),y=200-r*Math.cos(rad(g.brg));
+    return `<g class="cmk" data-ci="${i}" tabindex="-1"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11"/><text x="${x.toFixed(1)}" y="${(y+3.6).toFixed(1)}">${i+1}</text></g>`;}).join("");
+  const lbl=[0,90,180,270].map((a,k)=>`<text class="cd${k?"":" north"}" x="${(200+130*Math.sin(rad(a))).toFixed(1)}" y="${(200-130*Math.cos(rad(a))+7).toFixed(1)}">${esc(L[k])}</text>`).join("");
+  return `<svg viewBox="0 0 400 400" class="cdial" role="img" aria-label="${esc(C8().eye)}">
+    <circle cx="200" cy="200" r="192" class="ring o"/><circle cx="200" cy="200" r="160" class="ring i"/>
+    <g class="rose">${t.join("")}${lbl}<path class="star" d="M200 96 212 188 304 200 212 212 200 304 188 212 96 200 188 188Z"/>${marks}</g>
+    <g class="ndl"><path d="M200 70 214 200 200 190 186 200Z" class="n"/><path d="M200 330 214 200 200 210 186 200Z" class="s"/></g>
+    <circle cx="200" cy="200" r="9" class="cap"/><circle cx="200" cy="200" r="3" class="cap2"/></svg>`;
+}
+function compassSection(){const T=C8();
+  return `<section class="sec wrap" id="compass">
+    <div class="cmp">
+      <div class="cmp-dial rv">${dialSVG(false)}</div>
+      <div class="cmp-side rv">
+        <p class="eyebrow">${esc(T.eye)}</p><h2>${esc(T.h)}</h2><p class="cmp-p">${esc(T.p)}</p>
+        <div class="cmp-list">${CH.map((c,i)=>`<button type="button" data-ci="${i}"><span class="n">${pad(i+1)}</span>${esc(cname(i))}</button>`).join("")}</div>
+        <div class="cmp-out" aria-live="polite"><b id="cmpKm">—</b><span id="cmpUnit">${esc(T.km)}</span><p id="cmpDir"></p><a id="cmpGo" href="#petra">${esc(T.open)} →</a></div>
+        <button type="button" class="btn dark cmp-live" id="cmpLive">${esc(T.live)}</button>
+        <p class="cmp-note" id="cmpNote">${esc(T.note)}</p>
+      </div>
+    </div>
+  </section>`;}
+let cmpState={sel:0,me:null,head:null,touched:false,timer:null,rot:0,dial:0};
+function setRot(el,deg,elastic){
+  if(window.gsap&&!reduce)gsap.to(el,{rotation:deg+"_short",svgOrigin:"200 200",duration:elastic?1.6:.35,ease:elastic?"elastic.out(1,.42)":"power2.out",overwrite:true});
+  else{el.style.transformOrigin="200px 200px";el.style.transform=`rotate(${deg}deg)`;}
+}
+function cmpShow(i,elastic){
+  const box=document.getElementById("compass"); if(!box) return; const T=C8();
+  cmpState.sel=i; const from=cmpState.me||QAIA, g=geo(from,CH[i].pos);
+  const head=cmpState.head||0;
+  setRot($(".cdial .ndl",box),g.brg-head,elastic);
+  setRot($(".cdial .rose",box),-head,false);
+  $$(".cmp-list button",box).forEach(b=>b.classList.toggle("on",+b.dataset.ci===i));
+  $$(".cdial .cmk",box).forEach(m=>m.classList.toggle("on",+m.dataset.ci===i));
+  const km=$("#cmpKm"), target=Math.round(g.km);
+  if(window.gsap&&!reduce&&elastic){const o={v:+km.dataset.v||0};gsap.to(o,{v:target,duration:1,ease:"power3.out",onUpdate:()=>{km.textContent=Math.round(o.v);}});}
+  else km.textContent=target;
+  km.dataset.v=target;
+  $("#cmpDir").textContent=T.dir.replace("{d}",dirName(g.brg,"dirsD"))+" · "+(cmpState.me?T.fromMe:T.from)+" · "+Math.round(g.brg)+"°";
+  const go=$("#cmpGo"); go.href="#"+CH[i].id; go.textContent=`${T.open}: ${cname(i)} →`;
+}
+function compassInit(){
+  const box=document.getElementById("compass"); if(!box) return; const T=C8();
+  const pick=i=>{cmpState.touched=true;cmpShow(i,true);};
+  $$(".cmp-list button",box).forEach(b=>{b.onclick=()=>pick(+b.dataset.ci);b.onmouseenter=()=>{if(matchMedia("(hover:hover)").matches)pick(+b.dataset.ci);};});
+  $$(".cdial .cmk",box).forEach(m=>m.onclick=()=>pick(+m.dataset.ci));
+  cmpShow(cmpState.sel,false);
+  clearInterval(cmpState.timer);
+  if(!reduce) cmpState.timer=setInterval(()=>{const b=document.getElementById("compass");if(!b){clearInterval(cmpState.timer);return;}
+    const r=b.getBoundingClientRect(); if(cmpState.touched||r.bottom<0||r.top>innerHeight)return; cmpShow((cmpState.sel+1)%CH.length,true);},3800);
+  $("#cmpLive").onclick=async()=>{
+    const note=$("#cmpNote"); cmpState.touched=true;
+    try{ if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){await DeviceOrientationEvent.requestPermission();} }catch(e){}
+    const onO=e=>{let h=null; if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading; else if(e.absolute&&typeof e.alpha==="number")h=(360-e.alpha)%360;
+      if(h===null)return; cmpState.head=h; const g=geo(cmpState.me||QAIA,CH[cmpState.sel].pos);
+      setRot($(".cdial .ndl"),g.brg-h,false); setRot($(".cdial .rose"),-h,false);};
+    if(!cmpState.oriented){cmpState.oriented=true; addEventListener("deviceorientationabsolute",onO); addEventListener("deviceorientation",onO);}
+    if(!navigator.geolocation){note.textContent=T.denied;return;}
+    navigator.geolocation.getCurrentPosition(p=>{cmpState.me=[p.coords.longitude,p.coords.latitude];note.textContent=T.liveOn;$("#cmpLive").classList.add("on");cmpShow(cmpState.sel,true);},
+      ()=>{note.textContent=T.denied;},{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
+  };
+}
+function chBadge(i){const g=geo(QAIA,CH[i].pos),T=C8();
+  return `<a class="ch-cmp" href="#compass" style="--b:${g.brg.toFixed(1)}deg">${dialSVG(true)}<span>${esc(T.badge.replace("{k}",Math.round(g.km)).replace("{d}",dirName(g.brg,"dirsB")))}</span></a>`;}
+
 /* ---------- motion: GSAP + ScrollTrigger + SplitText + Lenis ---------- */
 const GS=()=>!!(window.gsap&&window.ScrollTrigger)&&!reduce;
 let lenis=null, splits=[], mTok=0;
@@ -2970,6 +3116,13 @@ function motion(){
   /* timeline dots and essentials icons */
   $$(".tl",view).forEach(l=>gsap.from(l.children,{x:ar?18:-18,opacity:0,duration:.7,ease:P3,stagger:.08,scrollTrigger:{trigger:l,start:"top 85%",once:true}}));
   $$(".ess-i .ico,.glance .ico,.fxc-h .ico",view).forEach(i=>gsap.from(i,{scale:.6,rotate:-20,opacity:0,duration:.8,ease:"back.out(1.6)",scrollTrigger:{trigger:i,start:"top 92%",once:true}}));
+  const dial=$(".cdial",view);
+  if(dial){gsap.from(dial,{rotation:-90,scale:.85,opacity:0,transformOrigin:"50% 50%",duration:1.6,ease:"expo.out",scrollTrigger:{trigger:dial,start:"top 85%",once:true}});
+    gsap.from($$(".cdial .cmk",view),{scale:0,transformOrigin:"50% 50%",duration:.6,ease:"back.out(2)",stagger:.08,delay:.5,scrollTrigger:{trigger:dial,start:"top 85%",once:true}});}
+  const bn=$(".ch-cmp .ndl",view);
+  if(bn){const b=parseFloat(getComputedStyle($(".ch-cmp",view)).getPropertyValue("--b"))||0;
+    gsap.fromTo(bn,{rotation:b-200},{rotation:b,svgOrigin:"50 50",duration:2.2,ease:"elastic.out(1,.35)",delay:.9});
+    gsap.from($(".ch-cmp",view),{y:16,opacity:0,duration:.9,ease:"power3.out",delay:.8});}
   /* section titles: each line slides up from behind a mask (after the fonts are in, so lines are measured right) */
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ if(tok!==mTok||!window.SplitText) return;
     $$(".sec-head h2,.ed h2,.closing h2",view).forEach(h=>{const x=new SplitText(h,{type:"lines",mask:"lines"});splits.push(x);
@@ -2992,13 +3145,14 @@ function render(keep){
   if(!keep)toTop(false);
   onScroll(); observe(keep); wire(); FX.after(id);
 }
-function go(){ if(reduce||current===null){render();return;}
+function go(){ if(location.hash==="#compass"){history.replaceState(null,"","#home");if(current!=="home"){render();}const c=document.getElementById("compass");if(c){setTimeout(()=>{if(lenis)lenis.scrollTo(c,{offset:-70,duration:1.4});else c.scrollIntoView({behavior:reduce?"auto":"smooth"});},current==="home"?0:400);}return;}
+  if(reduce||current===null){render();return;}
   if(document.startViewTransition){document.startViewTransition(()=>{render();view.focus({preventScroll:true});});return;}
   view.classList.add("out"); setTimeout(()=>{render();view.classList.remove("out");view.focus({preventScroll:true});},260); }
 addEventListener("hashchange",go);
 
 function wire(){
-  fxInit();
+  fxInit(); compassInit();
   $$("[data-scroll]",view).forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const t=document.getElementById(b.dataset.scroll);if(!t)return;if(lenis)lenis.scrollTo(t,{offset:-(t.closest("article")?118:70),duration:1.3});else t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});}));
   const link=(id,on)=>$$(`[data-id="${id}"]`,view).forEach(el=>el.classList.toggle("on",on));
   $$("[data-id]",view).forEach(el=>{["mouseenter","focus"].forEach(ev=>el.addEventListener(ev,()=>link(el.dataset.id,true)));["mouseleave","blur"].forEach(ev=>el.addEventListener(ev,()=>link(el.dataset.id,false)));});
