@@ -2538,7 +2538,7 @@ const cname=i=>chap(i).name;
 const fileUrl=(f,w)=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+w;
 const pageUrl=f=>"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f.replace(/ /g,"_"));
 const DIM={"jNym":[1200,1800],"wBridge":[1200,1800],"wTemple":[3872,2592],"jHero":[3109,2315],"wInscr":[3872,2592],"jCardo":[3456,2485],"jArt":[3433,2260],"pUrn":[2592,3456],"pG2":[2534,1863],"dHero":[3456,2592],"dMujib":[9047,2325],"jArch":[6000,4000],"jOval":[6000,4000],"dCard":[4288,2848],"dG1":[4288,2848],"dBapt":[4000,3000],"jCard":[4105,1080],"pDeir":[3460,2692],"wG2":[3664,2464],"dG2":[5195,2923],"dSalt":[4896,3672],"wG3":[4896,3672],"jG2":[2500,1667],"jG1":[2500,1667],"wG4":[3072,2048],"wKhaz":[3072,2048],"wHero":[3072,2048],"home":[3072,2048],"wSeven":[3072,2048],"wG1":[3072,2048],"wCard":[3072,2048],"pCard":[3072,2048],"pKhaz":[2048,3072],"pHero":[3072,2048],"homeIntro":[3072,2048],"jG3":[4928,3280],"pG1":[3648,2736],"pThea":[3072,2048],"pG3":[3000,2048],"pSiq":[2048,3072],"ajG2":[3427,1965],"aThea":[3366,2341],"aHero":[3564,2413],"aHand":[4000,3000],"aG3":[4000,3000],"ajG1":[4128,2322],"ajFor":[3264,2448],"ajHero":[6011,3115],"ajCast":[3648,2736],"dG3":[2048,799],"aDusk":[5472,3268],"aCard":[3072,1728],"aG1":[2557,1440],"ajOak":[2215,3313],"ajG3":[4928,3280],"ajCard":[1667,2500],"ajGate":[1667,2500],"aRain":[3000,4000],"aG2":[1774,886],"aUmay":[3872,2592]};
-const BK=[500,960,1280,1920,2560,3840];
+const BK=[500,960,1280,1920,3840];
 /* srcset sized to the box the photo fills, so panoramas cropped into tall frames stay sharp */
 function img(key,w,eager,o){const d=IMG[key];o=o||{};
   const D=DIM[key]||[w*2,Math.round(w*1.4)], a=D[0]/D[1], cap=Math.min(D[0]*0.98,d[4]?Math.max(d[4],1920):1e9);
