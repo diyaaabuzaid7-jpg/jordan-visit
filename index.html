@@ -10,15 +10,15 @@
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* palette drawn from the Jordanian landscape; layout: print-magazine spreads on a 12-column grid, one accent per chapter */
   --ivory:#F5F0E6; --sand:#D8C3A5; --terra:#A85C3B; --char:#252522; --olive:#59634A; --gold:#B79A62;
   --paper:#F5F0E6; --ink:#252522; --mute:#6c675c; --line:rgba(37,37,34,.16); --accent:#A85C3B; --panel:#ece4d4;
-  --display:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;
-  --body:"DM Sans","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --arabic:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;
+  --display:"Playfair Display","Playfair Display",Georgia,"Times New Roman",serif;
+  --body:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --arabic:"El Messiri","Noto Naskh Arabic","Geeza Pro",serif;
   --gut:clamp(20px,5vw,72px); --bar:58px;
   color-scheme:light;
 }
@@ -379,7 +379,7 @@ footer{background:var(--char);color:var(--ivory);padding:clamp(40px,7vw,90px) va
   .home-row{flex-direction:column;align-items:flex-start}
 }
 /* ---------- Arabic / right-to-left ---------- */
-:root[lang="ar"]{--display:"Amiri","Noto Naskh Arabic","Geeza Pro","Times New Roman",serif;--body:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+:root[lang="ar"]{--display:"El Messiri","Noto Naskh Arabic","Geeza Pro","Times New Roman",serif;--body:"Cairo","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
 [lang="ar"] body{line-height:1.9}
 [lang="ar"] #view *,[lang="ar"] .toc *,[lang="ar"] .loc,[lang="ar"] .menu-btn span,[lang="ar"] footer small,[lang="ar"] footer nav,[lang="ar"] .made p{letter-spacing:0!important;font-style:normal!important}
 [lang="ar"] .home-title{letter-spacing:.06em!important}
@@ -392,7 +392,7 @@ footer{background:var(--char);color:var(--ivory);padding:clamp(40px,7vw,90px) va
 [lang="ar"] .ch-tag,[lang="ar"] .card .tg,[lang="ar"] .pull{font-weight:400}
 [lang="ar"] .pull{line-height:1.5}
 [lang="ar"] .pull cite{font-size:.84rem}
-[lang="ar"] .stats b,[lang="ar"] .dyk b,[lang="ar"] .tl time,[lang="ar"] .exp li::before,[lang="ar"] .card .no,[lang="ar"] .ch-num{font-family:"Cormorant Garamond",Georgia,serif}
+[lang="ar"] .stats b,[lang="ar"] .dyk b,[lang="ar"] .tl time,[lang="ar"] .exp li::before,[lang="ar"] .card .no,[lang="ar"] .ch-num{font-family:"Playfair Display",Georgia,serif}
 [lang="ar"] .dyk p{line-height:1.6}
 [lang="ar"] .intro .lead .eyebrow+p::first-letter{float:none;font-size:inherit;padding:0;color:inherit;font-family:inherit;line-height:inherit}
 [lang="ar"] .card h3,[lang="ar"] .toc .t,[lang="ar"] .maplist .t,[lang="ar"] .pager span{line-height:1.4}
@@ -552,7 +552,7 @@ article>header.cover{min-height:88vh;min-height:88svh}
 .dcard{position:relative;display:block;text-decoration:none;color:var(--ivory);overflow:hidden;background:var(--char);aspect-ratio:4/5}
 .dcard figure{position:absolute;inset:0;background:var(--sand)}
 .dcard figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(37,37,34,.42) 0,rgba(37,37,34,0) 26%,rgba(37,37,34,.12) 48%,rgba(37,37,34,.9) 100%);transition:opacity .4s}
-.dcard .no{position:absolute;z-index:2;top:clamp(16px,2vw,24px);inset-inline-start:clamp(18px,2vw,28px);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.05rem;letter-spacing:.24em}
+.dcard .no{position:absolute;z-index:2;top:clamp(16px,2vw,24px);inset-inline-start:clamp(18px,2vw,28px);font-family:"Playfair Display",Georgia,serif;font-size:1.05rem;letter-spacing:.24em}
 .dcard .dc-in{position:absolute;z-index:2;inset:auto 0 0 0;padding:clamp(20px,2.2vw,30px);display:grid;gap:2px}
 .dcard .tg{font-family:var(--display);font-style:italic;font-size:1.12rem;color:var(--sand)}
 .dcard h3{font-size:clamp(2rem,3vw,2.7rem);text-transform:uppercase;letter-spacing:.04em;font-weight:300;line-height:1.02}
@@ -602,7 +602,7 @@ article>header.cover{min-height:88vh;min-height:88svh}
 #fxSwap{height:50px;width:50px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;justify-self:center;background:#fff;transition:background .25s,transform .3s}
 #fxSwap:hover{background:var(--panel);transform:rotate(180deg)}
 #fxSwap .ico{width:22px;height:22px;color:var(--terra)}
-.fxc-out{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.7rem,3.6vw,2.8rem);line-height:1.15;color:var(--terra);font-variant-numeric:lining-nums;direction:ltr;text-align:start}
+.fxc-out{display:block;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.7rem,3.6vw,2.8rem);line-height:1.15;color:var(--terra);font-variant-numeric:lining-nums;direction:ltr;text-align:start}
 [dir="rtl"] .fxc-out{text-align:right}
 .fxc-out.err{font-family:var(--body);font-size:1rem;color:var(--mute);direction:inherit}
 .fxc-rate{margin:0;font-size:.9rem;color:var(--ink)}
@@ -628,6 +628,37 @@ html.lenis,html.lenis body{height:auto}
 @keyframes vtIn{from{opacity:0;transform:translateY(22px)}}
 @media (hover:hover) and (pointer:fine){.btn,.jump a,.subnav button,#fxSwap{transition:transform .15s ease,background .25s ease,color .25s ease,border-color .25s ease}.btn:active,.jump a:active,.subnav button:active{transform:scale(.97)}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* v7 · type: Playfair Display + Manrope (Latin, Cyrillic), El Messiri + Cairo (Arabic) */
+:root{--display:"Playfair Display",Georgia,"Times New Roman",serif;--body:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif}
+:root[lang="ar"]{--display:"El Messiri","Noto Naskh Arabic",serif;--body:"Cairo","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+body{font-size:16.5px;line-height:1.72;letter-spacing:-.003em}
+h1,h2,h3,h4{font-weight:400;letter-spacing:-.012em}
+.home-title{font-size:clamp(3.6rem,15.5vw,14rem);font-weight:400;letter-spacing:.04em;line-height:.9}
+.home-sub,.ch-tag,.card .tg,.dcard .tg,.pull,.ital,figcaption{font-weight:400}
+.ch-title{font-size:clamp(2.9rem,11.5vw,10.5rem);font-weight:400;letter-spacing:.01em;line-height:.92}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.7rem);letter-spacing:-.02em;line-height:1.06}
+.ed h2{font-size:clamp(2.3rem,5.6vw,4.6rem);font-weight:400;letter-spacing:-.02em;line-height:1.04}
+.pull{font-size:clamp(1.7rem,3.8vw,3rem);line-height:1.16}
+.stats b{font-size:clamp(2.2rem,4.4vw,3.6rem);font-weight:400}
+.dcard h3{font-size:clamp(1.8rem,2.6vw,2.4rem);font-weight:400;letter-spacing:.03em}
+.lm-grid .lmk h3{font-size:clamp(1.4rem,2vw,1.85rem)}
+.closing h2{font-size:clamp(2.2rem,6vw,5.4rem)}
+.toc .t{font-size:clamp(1.5rem,4vh,2.7rem)}
+.eyebrow,.kind,.btn,.subnav button,.jump a,.loc,.menu-btn,.lang button{font-weight:600}
+.ch-num{font-size:clamp(4.4rem,16vw,13rem)}
+.dyk b{font-weight:400}
+.dyk p{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.32}
+.tl time{font-size:1.35rem}
+.fxc-out{font-family:var(--display)!important}
+/* Arabic: El Messiri for titles, Cairo for reading */
+[lang="ar"] body{line-height:1.95;letter-spacing:0}
+[lang="ar"] .ch-title{font-size:clamp(2.8rem,10vw,8.8rem);line-height:1.3;font-weight:600}
+[lang="ar"] .sec-head h2,[lang="ar"] .ed h2{line-height:1.45;font-weight:600}
+[lang="ar"] .pull{line-height:1.6;font-weight:500}
+[lang="ar"] .edq p{font-family:"El Messiri",serif;font-weight:500}
+[lang="ar"] .dcard h3,[lang="ar"] .lm-grid .lmk h3,[lang="ar"] .ess-i h3,[lang="ar"] .exp h3{font-weight:600;line-height:1.4}
+[lang="ar"] .home-title{font-family:"Playfair Display",Georgia,serif}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
@@ -2163,9 +2194,9 @@ const FX=(function(){
   const rot=((id.charCodeAt(0)*7)%17)-8;
   return `<svg viewBox="-64 -64 128 128" class="stamp${opt.ghost?" ghost":""}" role="img" aria-label="${esc(st.n[0])}" style="--r:${opt.flat?0:rot}deg">${sh}
    <g transform="translate(0,-14) scale(.9)">${icon(ic,col)}</g>
-   <text y="16" text-anchor="middle" font-size="9.5" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" fill="${col}" letter-spacing=".6">${esc(st.n[0].toUpperCase().slice(0,22))}</text>
-   <text y="29" text-anchor="middle" font-size="10" font-family="Amiri,serif" fill="${col}" direction="rtl">${esc(st.n[1])}</text>
-   <text y="41" text-anchor="middle" font-size="6.5" font-family="DM Sans,sans-serif" fill="${col}" letter-spacing="1.2">${got?esc(got):"JORDAN"}</text></svg>`;}
+   <text y="16" text-anchor="middle" font-size="9.5" font-family="Playfair Display,Georgia,serif" font-weight="600" fill="${col}" letter-spacing=".6">${esc(st.n[0].toUpperCase().slice(0,22))}</text>
+   <text y="29" text-anchor="middle" font-size="10" font-family="El Messiri,serif" fill="${col}" direction="rtl">${esc(st.n[1])}</text>
+   <text y="41" text-anchor="middle" font-size="6.5" font-family="Manrope,sans-serif" fill="${col}" letter-spacing="1.2">${got?esc(got):"JORDAN"}</text></svg>`;}
  function encodeP(p){const nm=getName();return Object.keys(p).map(k=>k+"."+p[k].replace(/-/g,"")).join("_")+(nm?"~"+encodeURIComponent(nm):"");}
  function getName(){try{return localStorage.getItem("jordan-passport-name")||"";}catch(e){return "";}}
  const X=k=>(XUI[L()]||XUI.en)[k];
@@ -2258,11 +2289,11 @@ const FX=(function(){
    const q=document.getElementById("qr");if(q&&window.QRCode){new QRCode(q,{text:stampLink(CHSTAMP[id]),width:112,height:112,colorDark:"#252522",colorLight:"#F5F0E6"});}}
  }
  function saveImg(){const p=getP();const W=1080,H=1350;const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
-  x.fillStyle="#F5F0E6";x.fillRect(0,0,W,H);x.fillStyle="#252522";x.font="300 84px 'Cormorant Garamond',serif";x.textAlign="center";x.fillText("JORDAN",W/2,130);
-  x.font="italic 36px 'Cormorant Garamond',serif";x.fillStyle="#A85C3B";x.fillText("A Journey Through Time · Passport",W/2,185);
-  const nm=getName();if(nm){x.font="30px 'Amiri','DM Sans',sans-serif";x.fillStyle="#252522";x.fillText(nm,W/2,225);}
+  x.fillStyle="#F5F0E6";x.fillRect(0,0,W,H);x.fillStyle="#252522";x.font="300 84px 'Playfair Display',serif";x.textAlign="center";x.fillText("JORDAN",W/2,130);
+  x.font="italic 36px 'Playfair Display',serif";x.fillStyle="#A85C3B";x.fillText("A Journey Through Time · Passport",W/2,185);
+  const nm=getName();if(nm){x.font="30px 'El Messiri','Manrope',sans-serif";x.fillStyle="#252522";x.fillText(nm,W/2,225);}
   const list=STAMPS;let done=0;list.forEach((s,i)=>{const img=new Image();const svg=stampSVG(s.id,{date:p[s.id],ghost:!p[s.id],flat:true}).replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260"');
-   img.onload=()=>{const c=i%4,r=Math.floor(i/4);x.drawImage(img,40+c*255,240+r*265,250,250);if(++done===list.length){x.font="28px 'DM Sans',sans-serif";x.fillStyle="#6c675c";x.fillText(Object.keys(p).length+" / "+list.length,W/2,H-50);
+   img.onload=()=>{const c=i%4,r=Math.floor(i/4);x.drawImage(img,40+c*255,240+r*265,250,250);if(++done===list.length){x.font="28px 'Manrope',sans-serif";x.fillStyle="#6c675c";x.fillText(Object.keys(p).length+" / "+list.length,W/2,H-50);
      cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="jordan-passport.png";a.click();});}};
    img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);});}
  return {X,init:f=>{L=f;},U,route,planPage,passportPage,govSection,planTeaser,chapterExtras,after,stampSVG};
