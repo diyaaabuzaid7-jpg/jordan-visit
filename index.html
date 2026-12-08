@@ -6,6 +6,8 @@
 <title>Jordan — A Journey Through Time</title>
 <meta name="description" content="An interactive travel magazine in six chapters: Petra, Wadi Rum, Jerash, the Dead Sea, Amman and Ajloun. History, landmarks, experiences and travel notes, with sources.">
 <meta name="theme-color" content="#252522">
+<link rel="preconnect" href="https://commons.wikimedia.org">
+<link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -488,6 +490,100 @@ footer{background:var(--char);color:var(--ivory);padding:clamp(40px,7vw,90px) va
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{opacity:1;transform:none}
 }
+
+/* ================= v2 · organized, calmer, smoother ================= */
+html{scroll-padding-top:calc(var(--bar) + 70px)}
+.sec{padding-block:clamp(56px,8vw,112px);scroll-margin-top:calc(var(--bar) + 62px)}
+.sec-head{margin-bottom:clamp(26px,4vw,52px)}
+.sec-head h2{font-size:clamp(2.2rem,5.2vw,4.2rem)}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+figure img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.stats b{font-size:clamp(2.4rem,5vw,4.2rem)}
+.ico{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.refs a{margin-right:0;margin-inline-end:14px}
+article>header.cover{min-height:88vh;min-height:88svh}
+
+/* sticky section tabs on every screen size (replaces the side rail) */
+.subnav{justify-content:flex-start;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.subnav button{transition:background .25s,color .25s,border-color .25s}
+.subnav button:hover{border-color:var(--ink);color:var(--ink)}
+@media(min-width:1100px){
+  .subnav{position:sticky;top:var(--bar);right:auto;left:auto;transform:none;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:10px var(--gut);background:color-mix(in srgb,var(--paper) 94%,transparent);border-bottom:1px solid var(--line);mix-blend-mode:normal;color:inherit;overflow-x:auto}
+  .subnav button{border:1px solid var(--line);border-radius:99px;padding:8px 15px;color:var(--mute);opacity:1;display:inline-flex}
+  .subnav button span{opacity:1;transform:none}
+  .subnav button::after{display:none}
+  .subnav button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+}
+
+/* chapter: travel essentials, right after the introduction */
+.glance{display:grid;gap:1px;margin:0;background:var(--line);border:1px solid var(--line)}
+.glance>div{background:var(--paper);padding:clamp(20px,2.4vw,30px);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-content:start}
+.glance .ico{grid-row:span 2;width:26px;height:26px;color:var(--accent);margin-top:2px}
+.glance dt{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:500;align-self:center}
+.glance dd{margin:0;grid-column:2;font-size:.96rem;line-height:1.62}
+.glance dd a{color:var(--accent)}
+@media(min-width:700px){.glance{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.glance{grid-template-columns:repeat(3,1fr)}}
+
+/* chapter: landmarks as one tidy grid */
+.lm-grid{display:grid;gap:clamp(30px,3.6vw,52px) clamp(20px,2.6vw,36px);grid-template-columns:1fr}
+.lm-grid .lmk{gap:14px;align-content:start;margin:0!important}
+.lm-grid .lmk .tx{margin:0!important;padding:0!important;background:none!important;text-align:start!important}
+.lm-grid figure{aspect-ratio:4/3!important;max-width:none!important}
+.lm-grid .lmk h3{font-size:clamp(1.5rem,2.2vw,2.05rem);margin:.15em 0 .3em}
+.lm-grid .lmk p{font-size:.96rem;color:var(--mute);max-width:60ch}
+@media(min-width:700px){.lm-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){
+  .lm-grid.n3,.lm-grid.n5{grid-template-columns:repeat(6,1fr)}
+  .lm-grid.n3 .lmk{grid-column:span 2}
+  .lm-grid.n5 .lmk{grid-column:span 2}
+  .lm-grid.n5 .lmk:nth-child(-n+2){grid-column:span 3}
+  .lm-grid.n5 .lmk:nth-child(-n+2) figure{aspect-ratio:16/10!important}
+}
+.story .fr{height:clamp(260px,48vh,500px)}
+.story figure:nth-child(odd) .fr{width:min(82vw,760px)}
+.story figure:nth-child(even) .fr{width:min(68vw,420px)}
+
+/* home: six destinations in an even grid */
+.dest{display:grid;gap:clamp(14px,1.8vw,24px);grid-template-columns:1fr}
+@media(min-width:640px){.dest{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.dest{grid-template-columns:repeat(3,1fr)}}
+.dcard{position:relative;display:block;text-decoration:none;color:var(--ivory);overflow:hidden;background:var(--char);aspect-ratio:4/5}
+.dcard figure{position:absolute;inset:0;background:var(--sand)}
+.dcard figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(37,37,34,.42) 0,rgba(37,37,34,0) 26%,rgba(37,37,34,.12) 48%,rgba(37,37,34,.9) 100%);transition:opacity .4s}
+.dcard .no{position:absolute;z-index:2;top:clamp(16px,2vw,24px);inset-inline-start:clamp(18px,2vw,28px);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.05rem;letter-spacing:.24em}
+.dcard .dc-in{position:absolute;z-index:2;inset:auto 0 0 0;padding:clamp(20px,2.2vw,30px);display:grid;gap:2px}
+.dcard .tg{font-family:var(--display);font-style:italic;font-size:1.12rem;color:var(--sand)}
+.dcard h3{font-size:clamp(2rem,3vw,2.7rem);text-transform:uppercase;letter-spacing:.04em;font-weight:300;line-height:1.02}
+.dcard p{margin:8px 0 0;font-size:.9rem;line-height:1.55;opacity:.9;max-width:40ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dcard .go{margin-top:14px;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;display:inline-flex;gap:12px;align-items:center}
+.dcard .go::after{content:"";height:1px;width:26px;background:currentColor;transition:width .4s}
+.dcard:hover .go::after,.dcard:focus-visible .go::after{width:54px}
+.dcard:hover figure img,.dcard:focus-visible figure img{transform:scale(1.05)}
+
+/* home: essentials before you travel */
+.ess{display:grid;gap:clamp(14px,1.8vw,22px)}
+@media(min-width:700px){.ess{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.ess{grid-template-columns:repeat(3,1fr)}}
+.ess-i{background:var(--panel);padding:clamp(22px,2.6vw,34px);display:grid;gap:10px;align-content:start;border-top:2px solid var(--terra)}
+.ess-i .ico{width:30px;height:30px;color:var(--terra)}
+.ess-i h3{font-size:clamp(1.5rem,2vw,1.9rem);margin-top:4px}
+.ess-i p{margin:0;font-size:.95rem;line-height:1.65}
+.ess-i .refs{margin-top:6px}
+.ess-i.warn{background:var(--char);color:var(--ivory);border-top-color:var(--gold)}
+.ess-i.warn .ico{color:var(--gold)}
+.ess-i.warn .refs{color:rgba(245,240,230,.7)}
+
+/* quick jump row under the home cover */
+.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:18px var(--gut);border-bottom:1px solid var(--line);background:var(--paper)}
+.jump a{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:9px 16px;border:1px solid var(--line);border-radius:99px;color:var(--mute);transition:all .25s}
+.jump a:hover{border-color:var(--ink);color:var(--ink)}
+[lang="ar"] .jump a,[lang="ar"] .dcard .go{font-size:.84rem}
+[lang="ar"] .dcard h3{line-height:1.3}
+[lang="ar"] .glance dt{font-size:.84rem}
+@media(max-width:620px){.dcard{aspect-ratio:5/6}.jump{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.jump a{flex:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.js .rv{transition:none!important;opacity:1!important;transform:none!important}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
@@ -616,7 +712,13 @@ const SRC = {
   s21: ["Royal Society for the Conservation of Nature (RSCN)", "Awards and recognitions, including the 2025 biosphere designations", "https://www.rscn.org.jo/awards?lang=en", ["Ajloun", "The Dead Sea"]],
   s22: ["Jordan Clearing-House Mechanism, Convention on Biological Diversity", "Ajloun Forest Reserve", "https://jo.chm-cbd.net/biodiversity/main-jordanian-ecosystems/scarp-and-highlands-ecosystems/forests/forest-reserves/ajloun-forest-reserve", ["Ajloun"]],
   s23: ["Jordan Tourism Board", "Jordan entrance fees (official, current list)", "https://international.visitjordan.com/page/17/entrance-fees/", ["All six destinations"]],
-  s24: ["Jordan Tourism Board", "Visit Jordan: the official site", "https://international.visitjordan.com/", ["All six destinations"]]
+  s24: ["Jordan Tourism Board", "Visit Jordan: the official site", "https://international.visitjordan.com/", ["All six destinations"]],
+  s25: ["Jordan Pass (official)", "Jordan Pass: frequently asked questions (visa-fee waiver, minimum stay)", "https://jordanpass.jo/Contents/FAQs.aspx", ["All six destinations"]],
+  s26: ["Government of Jordan e-portal", "Emergency numbers (911 unified emergency line)", "https://form.jordan.gov.jo/wps/portal/Home/Connect/ImportantNumbers", ["All six destinations"]],
+  s27: ["The National", "Jordan scraps clocks moving to winter time (5 October 2022)", "https://www.thenationalnews.com/mena/2022/10/05/jordan-scraps-clocks-moving-to-winter-time", ["All six destinations"]],
+  s28: ["Jordan Tourism Board", "Petra: how to get there – airports, JETT buses, car hire", "https://en.visitjordan.com/blog/external/7612/petra-jordan-how-to-get-there--the-complete-transportation-guide-for-visiting-petra", ["All six destinations"]],
+  s29: ["Government of Jordan e-portal", "Central Bank of Jordan: general information (sole issuer of the dinar)", "https://form.jordan.gov.jo/wps/wcm/connect/gov/eGov/Government+Ministries+_+Entities/Central+Bank+of+Jordan/General+Information", ["All six destinations"]],
+  s30: ["GOV.UK", "Foreign travel advice: Jordan", "https://www.gov.uk/foreign-travel-advice/jordan", ["All six destinations"]]
 };
 
 /* ---------- CHAPTERS ---------- */
@@ -2257,6 +2359,58 @@ const EN={
   photo:"Photo", contributor:"Wikimedia Commons contributor", noimg:"Photograph loads from Wikimedia Commons when online",
   geo:["Eastern Desert","Gulf of Aqaba","Jordan"]
 };
+const ESS={
+en:{eye:"Before you travel",h:"Jordan essentials",kind:"Practical guidance with official links · confirm before you go",items:[
+ ["Visa & Jordan Pass","Visa rules depend on your nationality, so check them before you fly. Buy the Jordan Pass online before you arrive and stay at least three nights (four days), and the tourist visa fee is waived. The pass also covers entry to Petra and many sites in this edition."],
+ ["Money","The currency is the Jordanian dinar (JD), issued by the Central Bank of Jordan. Keep some cash for buses, taxis and small purchases."],
+ ["Getting around","Most visitors land at Queen Alia International Airport, south of Amman. King Hussein International in Aqaba is the closest airport to Petra and a good base for Wadi Rum. JETT runs tourist buses from Amman; a rental car or private driver gives you the most freedom."],
+ ["When to go","Spring (March–May) and autumn (September–November) are mild in most of the country. Summer is very hot in the valleys and the desert; winter nights are cold and the highlands can see snow."],
+ ["Time & emergencies","Jordan stays on UTC+3 all year; the clocks have not changed since October 2022. For police, ambulance or fire, call 911."],
+ ["Before you book","Read your own government’s latest travel advice for Jordan and the region, and travel with health and travel insurance."]]},
+ar:{eye:"قبل السفر",h:"ما يلزمك معرفته عن الأردن",kind:"معلومات عملية مع روابط رسمية · تأكّد منها قبل السفر",items:[
+ ["التأشيرة وبطاقة الأردن","تختلف شروط التأشيرة حسب جنسيتك، فتأكّد منها قبل السفر. إذا اشتريت بطاقة الأردن (Jordan Pass) عبر الإنترنت قبل وصولك وأقمت ثلاث ليالٍ على الأقل (أربعة أيام)، تُعفى من رسوم التأشيرة السياحية. وتشمل البطاقة أيضاً دخول البتراء ومواقع كثيرة في هذا الدليل."],
+ ["العملة","العملة هي الدينار الأردني، ويصدره البنك المركزي الأردني. احتفظ ببعض النقود معك للباصات وسيارات الأجرة والمشتريات الصغيرة."],
+ ["التنقّل","يصل معظم الزوار عبر مطار الملكة علياء الدولي جنوب عمّان، أما مطار الملك حسين الدولي في العقبة فهو الأقرب إلى البتراء ونقطة انطلاق مناسبة إلى وادي رم. تسيّر شركة جت (JETT) حافلات سياحية من عمّان، والسيارة المستأجرة أو السائق الخاص يمنحانك حرية أكبر."],
+ ["أفضل وقت للزيارة","الربيع (من آذار إلى أيار) والخريف (من أيلول إلى تشرين الثاني) معتدلان في معظم البلاد. الصيف حارّ جداً في الأغوار والصحراء، وليالي الشتاء باردة وقد تتساقط الثلوج على المرتفعات."],
+ ["الوقت والطوارئ","يعتمد الأردن توقيت UTC+3 طوال العام، ولم تتغيّر الساعة منذ تشرين الأول 2022. للشرطة أو الإسعاف أو الإطفاء اتصل بالرقم 911."],
+ ["قبل الحجز","اطّلع على أحدث إرشادات السفر الصادرة عن حكومة بلدك بشأن الأردن والمنطقة، وسافر بتأمين صحي وتأمين سفر."]]},
+fr:{eye:"Avant de partir",h:"L’essentiel sur la Jordanie",kind:"Conseils pratiques et liens officiels · à vérifier avant le départ",items:[
+ ["Visa et Jordan Pass","Les règles de visa dépendent de votre nationalité : vérifiez-les avant le vol. Si vous achetez le Jordan Pass en ligne avant d’arriver et restez au moins trois nuits (quatre jours), les frais de visa touristique sont supprimés. Le pass inclut aussi l’entrée à Pétra et à de nombreux sites de ce numéro."],
+ ["Argent","La monnaie est le dinar jordanien (JD), émis par la Banque centrale de Jordanie. Gardez un peu d’espèces pour les bus, les taxis et les petits achats."],
+ ["Se déplacer","La plupart des voyageurs arrivent à l’aéroport international Queen Alia, au sud d’Amman. L’aéroport King Hussein d’Aqaba est le plus proche de Pétra et une bonne base pour le Wadi Rum. JETT assure des bus touristiques depuis Amman ; une voiture de location ou un chauffeur privé offrent le plus de liberté."],
+ ["Quand partir","Le printemps (mars–mai) et l’automne (septembre–novembre) sont doux presque partout. L’été est très chaud dans les vallées et le désert ; les nuits d’hiver sont froides et il peut neiger sur les hauteurs."],
+ ["Heure et urgences","La Jordanie reste à UTC+3 toute l’année : plus de changement d’heure depuis octobre 2022. Police, ambulance ou pompiers : composez le 911."],
+ ["Avant de réserver","Consultez les derniers conseils aux voyageurs de votre gouvernement pour la Jordanie et la région, et voyagez avec une assurance santé et voyage."]]},
+de:{eye:"Vor der Reise",h:"Jordanien kompakt",kind:"Praktische Hinweise mit offiziellen Links · vor der Reise prüfen",items:[
+ ["Visum & Jordan Pass","Die Visaregeln hängen von Ihrer Staatsangehörigkeit ab – prüfen Sie sie vor dem Flug. Wer den Jordan Pass vor der Ankunft online kauft und mindestens drei Nächte (vier Tage) bleibt, zahlt keine Gebühr für das Touristenvisum. Der Pass deckt auch den Eintritt in Petra und zu vielen Orten dieser Ausgabe ab."],
+ ["Geld","Die Währung ist der Jordanische Dinar (JD), herausgegeben von der Zentralbank Jordaniens. Halten Sie etwas Bargeld für Busse, Taxis und kleine Einkäufe bereit."],
+ ["Unterwegs","Die meisten Reisenden landen am Queen Alia International Airport südlich von Amman. Der King Hussein International Airport in Aqaba liegt Petra am nächsten und ist eine gute Basis für das Wadi Rum. JETT fährt Touristenbusse ab Amman; Mietwagen oder privater Fahrer bieten die meiste Freiheit."],
+ ["Reisezeit","Frühling (März–Mai) und Herbst (September–November) sind fast überall mild. Im Sommer ist es in den Tälern und der Wüste sehr heiß; Winternächte sind kalt, im Hochland kann es schneien."],
+ ["Zeit & Notfälle","Jordanien bleibt ganzjährig bei UTC+3; seit Oktober 2022 gibt es keine Zeitumstellung mehr. Polizei, Rettungsdienst oder Feuerwehr: 911."],
+ ["Vor der Buchung","Lesen Sie die aktuellen Reisehinweise Ihrer Regierung zu Jordanien und der Region und reisen Sie mit Kranken- und Reiseversicherung."]]},
+it:{eye:"Prima di partire",h:"Giordania: l’essenziale",kind:"Consigli pratici con link ufficiali · verifica prima di partire",items:[
+ ["Visto e Jordan Pass","Le regole sul visto dipendono dalla tua nazionalità: verificale prima del volo. Se acquisti il Jordan Pass online prima di arrivare e resti almeno tre notti (quattro giorni), la tassa del visto turistico non si paga. Il pass include anche l’ingresso a Petra e a molti siti di questa edizione."],
+ ["Denaro","La valuta è il dinaro giordano (JD), emesso dalla Banca centrale di Giordania. Tieni un po’ di contanti per autobus, taxi e piccoli acquisti."],
+ ["Spostarsi","La maggior parte dei viaggiatori atterra al Queen Alia International Airport, a sud di Amman. L’aeroporto King Hussein di Aqaba è il più vicino a Petra e una buona base per il Wadi Rum. JETT gestisce autobus turistici da Amman; auto a noleggio o autista privato danno più libertà."],
+ ["Quando andare","Primavera (marzo–maggio) e autunno (settembre–novembre) sono miti quasi ovunque. L’estate è molto calda nelle valli e nel deserto; le notti invernali sono fredde e sugli altipiani può nevicare."],
+ ["Ora ed emergenze","La Giordania resta su UTC+3 tutto l’anno: niente cambio d’ora da ottobre 2022. Polizia, ambulanza o vigili del fuoco: chiama il 911."],
+ ["Prima di prenotare","Leggi gli ultimi avvisi di viaggio del tuo governo per la Giordania e la regione, e viaggia con un’assicurazione sanitaria e di viaggio."]]},
+es:{eye:"Antes de viajar",h:"Lo esencial de Jordania",kind:"Consejos prácticos con enlaces oficiales · compruébalo antes de salir",items:[
+ ["Visado y Jordan Pass","Las normas de visado dependen de tu nacionalidad: compruébalas antes de volar. Si compras el Jordan Pass en línea antes de llegar y te quedas al menos tres noches (cuatro días), no pagas la tasa del visado turístico. El pase incluye además la entrada a Petra y a muchos lugares de esta edición."],
+ ["Dinero","La moneda es el dinar jordano (JD), emitido por el Banco Central de Jordania. Lleva algo de efectivo para autobuses, taxis y compras pequeñas."],
+ ["Cómo moverse","La mayoría de los viajeros aterriza en el aeropuerto internacional Queen Alia, al sur de Amán. El aeropuerto King Hussein de Áqaba es el más cercano a Petra y una buena base para Wadi Rum. JETT opera autobuses turísticos desde Amán; un coche de alquiler o un conductor privado dan más libertad."],
+ ["Cuándo ir","La primavera (marzo–mayo) y el otoño (septiembre–noviembre) son templados en casi todo el país. El verano es muy caluroso en los valles y el desierto; las noches de invierno son frías y puede nevar en las tierras altas."],
+ ["Hora y emergencias","Jordania mantiene UTC+3 todo el año: no se cambia la hora desde octubre de 2022. Policía, ambulancia o bomberos: llama al 911."],
+ ["Antes de reservar","Consulta los últimos consejos de viaje de tu gobierno sobre Jordania y la región, y viaja con seguro médico y de viaje."]]},
+ru:{eye:"Перед поездкой",h:"Главное об Иордании",kind:"Практические советы с официальными ссылками · проверьте перед поездкой",items:[
+ ["Виза и Jordan Pass","Визовые правила зависят от гражданства — уточните их до вылета. Если купить Jordan Pass онлайн до прибытия и провести в стране не меньше трёх ночей (четыре дня), сбор за туристическую визу не взимается. Пасс также включает вход в Петру и во многие места из этого выпуска."],
+ ["Деньги","Валюта — иорданский динар (JD), его выпускает Центральный банк Иордании. Держите при себе немного наличных для автобусов, такси и мелких покупок."],
+ ["Транспорт","Большинство путешественников прилетает в международный аэропорт Королевы Алии к югу от Аммана. Аэропорт имени короля Хусейна в Акабе ближе всего к Петре и удобен для поездки в Вади-Рам. Компания JETT возит туристов на автобусах из Аммана; больше всего свободы даёт арендованная машина или частный водитель."],
+ ["Когда ехать","Весна (март–май) и осень (сентябрь–ноябрь) мягкие почти по всей стране. Летом в долинах и пустыне очень жарко; зимние ночи холодные, в горах бывает снег."],
+ ["Время и экстренные службы","Иордания живёт по UTC+3 круглый год: с октября 2022 года часы не переводят. Полиция, скорая и пожарные — 911."],
+ ["Перед бронированием","Прочитайте актуальные рекомендации вашего правительства о поездках в Иорданию и регион и путешествуйте со страховкой."]]}
+};
+
 const HT=["A city financed by caravans","Twelve thousand years on stone","From Gerasa to Jerash","A sea that is going down","Rabbath Ammon, Philadelphia, Amman","A fortress and its forest"];
 const LT=["Five places in the rock","What the desert keeps","A walk along the Cardo","Three shores of one sea","Five views of the capital","Stone and oak"];
 const LANGS=[["en","EN","English"],["ar","AR","العربية"],["fr","FR","Français"],["de","DE","Deutsch"],["it","IT","Italiano"],["es","ES","Español"],["ru","RU","Русский"]];
@@ -2329,7 +2483,33 @@ function mapSvg(){
     <text class="geo" x="${X(37.3)}" y="${Y(31.9)}">${esc(g[0])}</text><text class="geo" x="${X(34.83)}" y="${Y(29.12)}">${esc(g[1])}</text><text class="geo" x="${X(36.3)}" y="${Y(30.75)}">${esc(g[2])}</text>
     <g>${pins}</g></svg>`;
 }
+const ICO={
+ pass:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><circle cx="11.5" cy="10" r="3"/><path d="M8.5 16.5h6"/>',
+ coin:'<circle cx="12" cy="12" r="8.5"/><path d="M12 6.5v11M14.6 9.2c-.3-.9-1.3-1.5-2.6-1.5-1.5 0-2.6.8-2.6 1.9 0 2.6 5.3 1.4 5.3 4.2 0 1.1-1.2 1.9-2.7 1.9-1.4 0-2.5-.6-2.8-1.6"/>',
+ route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ shield:'<path d="M12 3l7 3v5.2c0 4.3-2.9 7.9-7 9.8-4.1-1.9-7-5.5-7-9.8V6z"/><path d="M12 8v4.5M12 15.5v.01"/>',
+ pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ car:'<path d="M4.5 16.5v-4l2.2-5h10.6l2.2 5v4z"/><path d="M4.5 12.5h15"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/>',
+ hour:'<path d="M7 3h10M7 21h10M8 3v2.5c0 2.2 4 4.2 4 6.5s-4 4.3-4 6.5V21M16 3v2.5c0 2.2-4 4.2-4 6.5s4 4.3 4 6.5V21"/>',
+ tip:'<path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/>',
+ ticket:'<path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M14.5 7.5v1.5M14.5 11.2v1.6M14.5 15v1.5"/>'
+};
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+const ESS_IC=["pass","coin","route","sun","clock","shield"], ESS_SRC=[["s25"],["s29","s28"],["s28"],["s24"],["s27","s26"],["s30"]];
+const CARD={"dead-sea":"dHero"};
+const JUMP={en:["Destinations","Essentials","Plan a trip","Map"],ar:["الوجهات","قبل السفر","خطّط رحلتك","الخريطة"],fr:["Destinations","L’essentiel","Planifier","Carte"],de:["Reiseziele","Kompakt","Reise planen","Karte"],it:["Destinazioni","L’essenziale","Pianifica","Mappa"],es:["Destinos","Lo esencial","Planificar","Mapa"],ru:["Направления","Главное","Маршрут","Карта"]};
+function essentials(){
+  const E=ESS[lang]||ESS.en;
+  return `<section class="sec wrap" id="essentials">
+    <div class="sec-head rv"><p class="eyebrow">${esc(E.eye)}</p><h2>${esc(E.h)}</h2><p class="kind">${esc(E.kind)}</p></div>
+    <div class="ess">${E.items.map((it,k)=>`<article class="ess-i rv${k===5?" warn":""}" style="--d:${k%3*70}ms">${ico(ESS_IC[k])}<h3>${esc(it[0])}</h3><p>${esc(it[1])}</p><p class="refs">${cite(ESS_SRC[k])}</p></article>`).join("")}</div>
+  </section>`;
+}
 function home(){
+  const J=JUMP[lang]||JUMP.en;
   return `
   <section class="cover" id="top">
     ${img("home",1920,true)}
@@ -2342,6 +2522,9 @@ function home(){
     </div>
     ${credit("home")}
   </section>
+  <nav class="jump" aria-label="${esc(T("contents"))}">
+    <a href="#destinations" data-scroll="destinations">${esc(J[0])}</a><a href="#essentials" data-scroll="essentials">${esc(J[1])}</a><a href="#plan">${esc(J[2])}</a><a href="#route" data-scroll="route">${esc(J[3])}</a>
+  </nav>
 
   <section class="sec wrap">
     <div class="ed">
@@ -2356,17 +2539,17 @@ function home(){
     </div>
   </section>
 
-  <section class="sec wrap" id="destinations">
+  <section class="sec wrap" id="destinations" style="padding-top:0">
     <div class="sec-head rv"><p class="eyebrow">${esc(T("sixEye"))}</p><h2>${esc(T("sixH"))}</h2></div>
-    <div class="cards">
-      ${CH.map((b,i)=>{const c=chap(i);return `<a class="card rv" href="#${b.id}" title="${T("photo")}: ${esc(IMG[b.card][1]||T("contributor"))}, Wikimedia Commons">
-        <span class="no" aria-hidden="true">${pad(i+1)}</span>
-        <figure>${img(b.card,1280)}</figure>
-        <div><span class="tg">${esc(c.tag)}</span><h3>${esc(c.name)}</h3><p>${esc(c.deck)}</p><span class="go">${esc(T("discover"))}</span></div>
+    <div class="dest">
+      ${CH.map((b,i)=>{const c=chap(i),k=CARD[b.id]||b.card;return `<a class="dcard rv" style="--d:${i%3*80}ms" href="#${b.id}" title="${T("photo")}: ${esc(IMG[k][1]||T("contributor"))}, Wikimedia Commons">
+        <figure>${img(k,960)}</figure><span class="no" aria-hidden="true">${pad(i+1)}</span>
+        <div class="dc-in"><span class="tg">${esc(c.tag)}</span><h3>${esc(c.name)}</h3><p>${esc(c.deck)}</p><span class="go">${esc(T("discover"))}</span></div>
       </a>`;}).join("")}
     </div>
   </section>
 
+  ${essentials()}
   ${FX.planTeaser()}
   ${FX.govSection()}
   <section class="sec wrap" id="route">
@@ -2390,12 +2573,17 @@ function home(){
 }
 
 /* ---------- chapter ---------- */
-const SECID=["intro","history","landmarks","experience","notes","dyk","story"];
+const SECID=["intro","notes","history","landmarks","lmmap","experience","dyk","story"];
+const SECLBL={intro:0,history:1,landmarks:2,experience:3,notes:4,dyk:5,story:6};
+const MAPL={en:"Map",ar:"الخريطة",fr:"Carte",de:"Karte",it:"Mappa",es:"Mapa",ru:"Карта"};
+const NICO=["pin","cal","car","hour","tip","ticket"];
 function chapter(i){
   const b=CH[i], c=chap(i), S=T("secs");
-  const lmk=c.landmarks.map((l,k)=>`<article class="lmk rv">
+  const lbl=s=>s==="lmmap"?(MAPL[lang]||MAPL.en):S[SECLBL[s]];
+  const n=c.landmarks.length;
+  const lmk=c.landmarks.map((l,k)=>`<article class="lmk rv" style="--d:${(n===5?(k<2?k:k-2):k%2)*80}ms">
       <div class="ph"><figure class="zoom">${img(b.landmarks[k][1],1280)}</figure>${credit(b.landmarks[k][1])}</div>
-      <div class="tx"><span class="no">${pad(k+1)} / ${pad(c.landmarks.length)}</span><h3>${esc(l[0])}</h3><p>${esc(l[1])}</p></div>
+      <div class="tx"><span class="no">${pad(k+1)} / ${pad(n)}</span><h3>${esc(l[0])}</h3><p>${esc(l[1])}</p></div>
     </article>`).join("");
   const stats=`<div class="stats rv">${c.stats.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>`;
   const nk=T("noteKeys");
@@ -2412,13 +2600,18 @@ function chapter(i){
     ${credit(b.hero)}
   </header>
 
-  <div class="subnav" role="navigation">${SECID.map((s,k)=>`<button data-scroll="${s}"><span>${esc(S[k])}</span></button>`).join("")}</div>
+  <div class="subnav" role="navigation" aria-label="${esc(T("chapter"))} ${pad(i+1)}">${SECID.map(s=>`<button type="button" data-scroll="${s}"><span>${esc(lbl(s))}</span></button>`).join("")}</div>
 
   <section class="sec wrap" id="intro">
     <div class="intro ${i%2?"flip":""}">
       <blockquote class="pull rv">“${esc(c.quote[0])}”<cite>${esc(c.quote[1])}</cite></blockquote>
       <div class="lead rv"><p class="eyebrow" style="margin-bottom:1.4em">${esc(T("chapter"))} ${pad(i+1)} · ${esc(T("intro"))}</p>${c.intro.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
     </div>
+  </section>
+
+  <section class="sec wrap" id="notes" style="padding-top:0">
+    <div class="sec-head rv"><p class="eyebrow">${esc(T("notesEye"))}</p><h2>${esc(T("notesH"))}</h2><p class="kind">${esc(T("notesKind"))}</p></div>
+    <dl class="glance">${c.notes.map((v,k)=>`<div class="rv" style="--d:${k%3*60}ms">${ico(NICO[k])}<dt>${esc(nk[k])}</dt><dd>${esc(v)}${k===5?` <a href="${SRC.s23[2]}" target="_blank" rel="noopener">${esc(T("fees"))} ↗</a>`:""}</dd></div>`).join("")}</dl>
   </section>
 
   ${b.hist==="stats"?`<div class="wrap">${stats}</div>`:""}
@@ -2433,9 +2626,9 @@ function chapter(i){
 
   ${b.hist!=="stats"?`<div class="wrap">${stats}</div>`:""}
 
-  <section class="sec ${b.lm==="scroll"?"":"wrap"}" id="landmarks">
-    <div class="sec-head rv ${b.lm==="scroll"?"wrap":""}"><p class="eyebrow">${esc(T("lmEye"))}</p><h2>${esc(c.lTitle)}</h2></div>
-    ${b.lm==="scroll"?`<div class="wrap"><div class="lm lm-scroll hscroll" tabindex="0">${lmk}</div></div>`:`<div class="lm lm-${b.lm}">${lmk}</div>`}
+  <section class="sec wrap" id="landmarks">
+    <div class="sec-head rv"><p class="eyebrow">${esc(T("lmEye"))}</p><h2>${esc(c.lTitle)}</h2></div>
+    <div class="lm lm-grid n${n}">${lmk}</div>
   </section>
 
   ${FX.chapterExtras(i)}
@@ -2447,19 +2640,12 @@ function chapter(i){
     <ol class="exp rv">${c.experience.map(e=>`<li><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></li>`).join("")}</ol>
   </section>
 
-  <section class="sec wrap" id="notes">
-    <div class="notes rv">
-      <div><p class="eyebrow" style="color:inherit;opacity:.8">${esc(T("notesEye"))}</p><h2 style="margin:.2em 0 .4em">${esc(T("notesH"))}</h2><p class="kind">${esc(T("notesKind"))}</p></div>
-      <dl>${c.notes.map((v,k)=>`<div><dt>${esc(nk[k])}</dt><dd>${esc(v)}${k===5?` <a href="${SRC.s23[2]}" target="_blank" rel="noopener">${esc(T("fees"))} ↗</a>`:""}</dd></div>`).join("")}</dl>
-    </div>
-  </section>
-
-  <section class="sec wrap" id="dyk">
+  <section class="sec wrap" id="dyk" style="padding-top:0">
     <div class="sec-head rv"><p class="eyebrow">${esc(T("dykEye"))}</p><h2>${esc(T("dykH"))}</h2></div>
     <div class="dyk rv">${c.dyk.map((d,k)=>{const s=SRC[b.dyk[k][1]];return `<article><b aria-hidden="true">${k+1}</b><p>${esc(d)}</p><a href="${s[2]}" target="_blank" rel="noopener">${esc(T("source"))}: ${esc(s[0])} ↗</a></article>`;}).join("")}</div>
   </section>
 
-  <section class="sec" id="story">
+  <section class="sec" id="story" style="padding-top:0">
     <div class="sec-head wrap rv"><p class="eyebrow">${esc(T("storyEye"))}</p><h2>${esc(T("frames").replace("{n}",c.name))}</h2></div>
     <div class="wrap"><div class="story hscroll" tabindex="0">
       ${c.gallery.map((g,k)=>`<figure><div class="fr">${img(b.gallery[k][0],1280)}</div><figcaption>${esc(g)}</figcaption>${credit(b.gallery[k][0])}</figure>`).join("")}
@@ -2537,7 +2723,7 @@ function wire(){
 function observe(instant){
   if(io)io.disconnect(); if(secIo)secIo.disconnect();
   if("IntersectionObserver" in window && !reduce && !instant){
-    io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -6% 0px"});
+    io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -4% 0px",threshold:.04});
     $$(".rv",view).forEach(el=>io.observe(el));
   } else $$(".rv",view).forEach(el=>{el.style.transition="none";el.classList.add("in");});
   const btns=$$(".subnav button",view);
