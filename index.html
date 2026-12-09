@@ -1146,6 +1146,73 @@ html:not([lang="ar"]) h1,html:not([lang="ar"]) h2,html:not([lang="ar"]) h3{font-
 .lmlist li.on .mk{background:#D2B57B;color:#1B1A17}
 @media(max-width:560px){.mp-seg button{padding:6px 10px;font-size:.72rem}.mp-btn{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.gv-pin.on .r,.jo-route .pin .halo,.mk2w{animation:none!important}.jo-route .rt-line{transition:none}.jo-route .pin,.gv-svg .gv{transition:none}}
+
+/* ================= v15 · opening scene ================= */
+#luxIntro.cine{display:block;background:#1E1626;overflow:hidden}
+#luxIntro.cine .sc{position:absolute;inset:0;transition:filter 1.2s ease,transform 7.5s cubic-bezier(.2,.6,.3,1)}
+#luxIntro.cine:not(.still) .sc{animation:inPush 8s cubic-bezier(.25,.6,.3,1) both}
+@keyframes inPush{from{transform:scale(1.08)}to{transform:scale(1)}}
+#luxIntro.cine .scn{position:absolute;inset:0;width:100%;height:100%;display:block}
+#luxIntro.cine .sand{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#luxIntro.cine .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 60%,transparent 55%,rgba(20,10,8,.55) 100%)}
+#luxIntro.night .sc{filter:brightness(.32) saturate(.8) blur(2px)}
+.scn .stars circle{fill:#FFF4DC;opacity:0;animation:inTw 3s ease 4s forwards}
+@keyframes inTw{to{opacity:.8}}
+.scn .sun{animation:inSun 4.4s cubic-bezier(.25,.6,.3,1) both}
+@keyframes inSun{from{transform:translateY(70px);opacity:.4}to{transform:none;opacity:1}}
+.scn .petra{animation:inPetra 2.6s cubic-bezier(.25,.6,.3,1) .2s both}
+@keyframes inPetra{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.scn .rock{fill:url(#inRock)}
+.scn .rock-hi{fill:#E39A72;opacity:.35}
+.scn .niche{fill:#6A3127}
+.scn .strata path{fill:none;stroke:#7A3A2A;stroke-opacity:.22;stroke-width:3}
+.scn .fac{fill:#E2A47C}
+.scn .fac .sh{fill:#8E4A37}
+.scn .fac .dr{fill:#3E1A12}
+.scn .haze{fill:url(#inHaze);pointer-events:none}
+.scn .d1{animation:inD 2.4s cubic-bezier(.25,.6,.3,1) both}
+.scn .d2{animation:inD 2.4s cubic-bezier(.25,.6,.3,1) .1s both}
+.scn .d3{animation:inD 2.4s cubic-bezier(.25,.6,.3,1) .15s both}
+@keyframes inD{from{transform:translateY(60px)}to{transform:none}}
+.scn .rip path{fill:none;stroke:#F2B074;stroke-opacity:.2;stroke-width:1.4}
+.scn .cv{fill:#2A1610}
+.scn .camel .far{fill:#1A0D08}
+.scn .camel .sad{fill:#000;opacity:.18}
+.scn .rope{fill:none;stroke:#2A1610;stroke-width:1.6}
+.scn .lg{animation:inLeg .56s ease-in-out infinite alternate;transform:rotate(-17deg)}
+.scn .lg.far{animation-delay:-.56s}
+.scn .lg.hd{animation-name:inLegH}
+@keyframes inLeg{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+@keyframes inLegH{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+.scn .lg2{animation:inLeg2 .4s ease-in-out infinite alternate}
+.scn .lg2.far{animation-delay:-.4s}
+@keyframes inLeg2{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+.scn .cb{animation:inBob .28s ease-in-out infinite alternate}
+@keyframes inBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.scn .c2 .lg,.scn .c2 .cb{animation-delay:-.2s}.scn .c2 .lg.far{animation-delay:-.76s}
+.scn .c3 .lg,.scn .c3 .cb{animation-delay:-.37s}.scn .c3 .lg.far{animation-delay:-.93s}
+#luxIntro .wel{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:24px;pointer-events:none}
+#luxIntro .wel>*{opacity:0}
+#luxIntro .w7{width:clamp(86px,11vw,128px);height:auto;color:#D2B57B;margin-bottom:clamp(14px,2.4vw,26px);filter:drop-shadow(0 0 22px rgba(210,181,123,.45))}
+#luxIntro .w7 path{fill:transparent;stroke:currentColor;stroke-width:1.1;stroke-dasharray:400;stroke-dashoffset:400}
+#luxIntro.night .w7{opacity:1;animation:inStar 6s linear .2s both}
+#luxIntro.night .w7 path{animation:s7draw 1.3s cubic-bezier(.65,0,.35,1) .2s forwards,s7fill .7s ease 1.35s forwards}
+@keyframes inStar{from{transform:rotate(-30deg) scale(.85)}to{transform:rotate(12deg) scale(1)}}
+#luxIntro .wk{font-family:"Amiri",serif;font-weight:700;font-size:clamp(1.5rem,3vw,2.2rem);color:#D2B57B;margin:0;line-height:1.4}
+#luxIntro .wh{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(2.1rem,5.6vw,4.4rem);line-height:1.15;color:#F5F0E6;margin:0;max-width:16ch}
+#luxIntro .wh.ar{font-family:"Amiri",serif;font-weight:700;font-size:clamp(2rem,6.4vw,4.8rem);line-height:1.45;max-width:none}
+#luxIntro .wh{text-wrap:balance}
+#luxIntro .ws{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:rgba(245,240,230,.7);font-size:clamp(.95rem,1.6vw,1.15rem);margin:6px 0 0}
+[dir="rtl"].wel .ws{font-family:"Amiri",serif;font-style:normal;font-size:clamp(1.1rem,2vw,1.35rem)}
+#luxIntro.night .wk{animation:rise 1s var(--ease-lux) 1.2s both}
+#luxIntro.night .wh{animation:rise 1.1s var(--ease-lux) 1.35s both}
+#luxIntro.night .ws{animation:rise 1s var(--ease-lux) 1.7s both}
+#luxIntro .in-skip{position:absolute;bottom:clamp(18px,4vh,34px);inset-inline-end:clamp(18px,4vw,40px);z-index:2;padding:9px 18px;border-radius:999px;border:1px solid rgba(245,240,230,.4);background:rgba(20,12,10,.35);color:#F5F0E6;font:600 .8rem var(--body);letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s,color .25s,border-color .25s;opacity:0;animation:rise .8s ease .8s forwards}
+#luxIntro .in-skip:hover{background:#D2B57B;color:#1B1A17;border-color:#D2B57B}
+#luxIntro.cine.go{clip-path:inset(0 0 100% 0)}
+#luxIntro.cine.go .wel{transform:translateY(-60px);opacity:0;transition:transform 1.05s var(--ease-io),opacity .6s ease}
+#luxIntro.still .sc{animation:none}
+#luxIntro.still *{animation-duration:.01ms!important;animation-delay:0s!important}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
@@ -3626,16 +3693,111 @@ function chBadge(i){const g=geo(QAIA,CH[i].pos),T=C8();
 const STAR7="M50 2L59.11 31.08 87.53 20.07 70.47 45.33 96.8 60.68 66.42 63.09 70.83 93.25 50 71 29.17 93.25 33.58 63.09 3.2 60.68 29.53 45.33 12.47 20.07 40.89 31.08Z";
 const star7=(cls)=>`<svg viewBox="0 0 100 100" class="${cls||""}" aria-hidden="true"><path d="${STAR7}" pathLength="400"/></svg>`;
 window.__introUntil=0;
+/* ---------- opening scene: desert, sand, a caravan, Petra; then the seven-pointed star ---------- */
+const INTRO_TX={
+ ar:{h:"أهلاً وسهلاً بك في الأردن",k:"",s:"رحلة عبر الزمن",skip:"تخطي"},
+ en:{h:"Welcome to Jordan",k:"أهلاً وسهلاً",s:"A Journey Through Time",skip:"Skip"},
+ fr:{h:"Bienvenue en Jordanie",k:"أهلاً وسهلاً",s:"Un voyage à travers le temps",skip:"Passer"},
+ de:{h:"Willkommen in Jordanien",k:"أهلاً وسهلاً",s:"Eine Reise durch die Zeit",skip:"Überspringen"},
+ it:{h:"Benvenuti in Giordania",k:"أهلاً وسهلاً",s:"Un viaggio nel tempo",skip:"Salta"},
+ es:{h:"Bienvenido a Jordania",k:"أهلاً وسهلاً",s:"Un viaje a través del tiempo",skip:"Saltar"},
+ ru:{h:"Добро пожаловать в Иорданию",k:"أهلاً وسهلاً",s:"Путешествие сквозь время",skip:"Пропустить"}};
+function camelSVG(cls){
+  const leg=(x,y,far,hind)=>`<g transform="translate(${x} ${y})"><g class="lg${far?" far":""}${hind?" hd":""}"><path d="${hind?"M-13 0L11 0L7 30L5 50L7 56L4 92L9 100L-6 100L-4 92L-6 56L-4 50L-9 30Z":"M-8 0L8 0L6 46L7 53L4 92L9 100L-6 100L-4 92L-6 53L-5 46Z"}"/></g></g>`;
+  return `<g class="camel ${cls||""}">
+   ${leg(70,-104,1,0)}${leg(146,-104,1,1)}
+   <g class="cb"><path d="M52 -98C40 -100 30 -110 24 -122C14 -138 4 -150 -4 -156C-10 -160 -16 -160 -22 -160C-29 -160 -34 -163 -35 -168C-36 -174 -31 -180 -23 -181C-14 -183 -4 -183 4 -180L8 -189L13 -178C22 -168 30 -158 40 -150C50 -142 60 -140 72 -146C88 -170 112 -188 132 -180C150 -172 162 -152 170 -134C178 -120 183 -106 179 -97L186 -74L182 -73L176 -92C168 -96 160 -98 150 -98C120 -92 90 -92 52 -98Z"/>
+    <path class="sad" d="M96 -150C108 -166 124 -172 136 -168C146 -164 152 -152 152 -146C140 -152 116 -154 96 -150Z"/></g>
+   ${leg(62,-104,0,0)}${leg(154,-104,0,1)}
+  </g>`;}
+function bedouinSVG(){return `<g class="bdw"><g transform="translate(-4 -46)"><g class="lg2"><path d="M-3 0L3 0L3 44L7 46L-4 46Z"/></g></g><g transform="translate(5 -46)"><g class="lg2 far"><path d="M-3 0L3 0L3 44L7 46L-4 46Z"/></g></g>
+  <g class="cb"><path d="M-15 -40L15 -40L11 -86C11 -96 6 -100 0 -100C-6 -100 -11 -96 -11 -86Z"/><path d="M-9 -104C-11 -116 -5 -122 1 -122C8 -122 12 -116 10 -106L13 -92L6 -98L-2 -100Z"/><circle cx="0" cy="-111" r="7.5"/>
+  <path d="M-12 -80L-30 -36L-28 -35L-9 -76Z"/></g></g>`;}
+function petraSVG(){
+  const col=(cx,y1,y2,w)=>`<rect x="${cx-w/2}" y="${y1}" width="${w}" height="${y2-y1}"/>`;
+  return `<g class="petra">
+   <path class="rock" d="M300 760L330 560C352 500 380 470 420 452C440 400 470 360 520 346C560 300 610 282 660 290C700 262 760 252 812 262C860 250 920 262 960 294C1010 286 1060 312 1090 352C1140 362 1176 400 1192 446C1236 466 1262 510 1274 560L1310 760Z"/>
+   <path class="rock-hi" d="M520 346C560 300 610 282 660 290C700 262 760 252 812 262C860 250 920 262 960 294C1010 286 1060 312 1090 352C1020 330 960 318 900 322C820 300 720 304 640 330C600 334 560 340 520 346Z"/>
+   <clipPath id="inRC"><path d="M300 760L330 560C352 500 380 470 420 452C440 400 470 360 520 346C560 300 610 282 660 290C700 262 760 252 812 262C860 250 920 262 960 294C1010 286 1060 312 1090 352C1140 362 1176 400 1192 446C1236 466 1262 510 1274 560L1310 760Z"/></clipPath>
+   <g class="strata" clip-path="url(#inRC)">${[330,372,410,452,498,540,590,636].map((y,i)=>`<path d="M280 ${y}C460 ${y-18+(i%2)*14} 620 ${y+16} 800 ${y-6}S1140 ${y+12-(i%3)*10} 1330 ${y-8}"/>`).join("")}</g>
+   <path class="niche" d="M648 662L652 330C700 300 900 300 948 330L952 662Z"/>
+   <g class="fac">
+    <rect x="664" y="628" width="272" height="24"/>
+    ${[-120,-72,-24,24,72,120].map(d=>col(800+d,540,628,16)+`<rect x="${800+d-12}" y="532" width="24" height="9"/>`).join("")}
+    <rect x="662" y="510" width="276" height="23"/>
+    <path d="M714 510L800 472L886 510Z"/><path class="sh" d="M738 506L800 480L862 506Z"/>
+    <rect x="672" y="460" width="256" height="14"/>
+    ${[692,730,870,908].map(x=>col(x,380,460,13)).join("")}
+    <rect x="678" y="366" width="72" height="15"/><rect x="850" y="366" width="72" height="15"/>
+    <path d="M678 366L750 366L750 342Z"/><path d="M922 366L850 366L850 342Z"/>
+    <rect x="772" y="380" width="56" height="80"/>
+    ${[780,800,820].map(x=>`<rect class="sh" x="${x-1.5}" y="384" width="3" height="72"/>`).join("")}
+    <rect x="764" y="368" width="72" height="13"/>
+    <path d="M764 368L800 324L836 368Z"/>
+    <rect x="795" y="300" width="10" height="26"/><circle cx="800" cy="298" r="9"/>
+    ${[-96,-48,0,48,96].map(d=>`<rect class="sh" x="${800+d-12}" y="541" width="24" height="87"/>`).join("")}
+    <rect class="sh dr" x="786" y="566" width="28" height="62"/>
+   </g>
+   <path class="haze" d="M300 760L330 560C352 500 380 470 420 452C440 400 470 360 520 346C560 300 610 282 660 290C700 262 760 252 812 262C860 250 920 262 960 294C1010 286 1060 312 1090 352C1140 362 1176 400 1192 446C1236 466 1262 510 1274 560L1310 760Z"/>
+  </g>`;}
+function introScene(){
+  return `<div class="sc">
+   <svg class="scn" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+     <linearGradient id="inSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E1626"/><stop offset=".32" stop-color="#5A2E3C"/><stop offset=".58" stop-color="#B8623F"/><stop offset=".78" stop-color="#EB9E55"/><stop offset="1" stop-color="#F7D08E"/></linearGradient>
+     <radialGradient id="inSun"><stop offset="0" stop-color="#FFF6D8"/><stop offset=".22" stop-color="#FFE3A3"/><stop offset=".4" stop-color="#F9BE6A" stop-opacity=".6"/><stop offset="1" stop-color="#F59A4E" stop-opacity="0"/></radialGradient>
+     <linearGradient id="inRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C47658"/><stop offset="1" stop-color="#7E3F30"/></linearGradient>
+     <linearGradient id="inHaze" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#F2A764" stop-opacity="0"/><stop offset="1" stop-color="#F2A764" stop-opacity=".55"/></linearGradient>
+     <linearGradient id="inD1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D98A4E"/><stop offset="1" stop-color="#A65A30"/></linearGradient>
+     <linearGradient id="inD2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B86636"/><stop offset="1" stop-color="#6A3019"/></linearGradient>
+     <linearGradient id="inD3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E2416"/><stop offset="1" stop-color="#1C0D08"/></linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#inSky)"/>
+    <g class="stars">${Array.from({length:46},(_,i)=>{const x=(i*347)%1600,y=(i*131)%300;return `<circle cx="${x}" cy="${y}" r="${(i%3)*.5+.6}"/>`;}).join("")}</g>
+    <g class="sun"><circle cx="1120" cy="560" r="330" fill="url(#inSun)"/><circle cx="1120" cy="560" r="62" fill="#FFEFC4"/></g>
+    ${petraSVG()}
+    <path class="d1" fill="url(#inD1)" d="M0 680C180 640 420 662 610 652C820 640 990 620 1190 652C1360 678 1480 640 1600 656L1600 900L0 900Z"/>
+    <path class="d2" fill="url(#inD2)" d="M0 726C260 706 520 714 800 716C1080 718 1340 712 1600 708L1600 900L0 900Z"/>
+    <g class="rip">${[748,772,800,830].map((y,i)=>`<path d="M${-40+i*90} ${y}C${300+i*40} ${y-14} ${560} ${y+10} ${860+i*30} ${y-4}S${1340} ${y-16} 1660 ${y-2}"/>`).join("")}</g>
+    <g class="cv">${bedouinSVG()}<path class="rope" d="M-10 -64Q40 -70 72 -160"/><g transform="translate(108 0)">${camelSVG("c1")}</g><path class="rope" d="M282 -150Q300 -120 322 -160"/><g transform="translate(356 0) scale(.94)">${camelSVG("c2")}</g><path class="rope" d="M520 -146Q538 -118 556 -152"/><g transform="translate(588 0) scale(.88)">${camelSVG("c3")}</g></g>
+    <path class="d3" fill="url(#inD3)" d="M0 830C240 776 520 806 760 814C1000 822 1250 790 1600 766L1600 900L0 900Z"/>
+   </svg>
+   <canvas class="sand" aria-hidden="true"></canvas><div class="vig"></div></div>`;}
 (function intro(){
   let seen=false;try{seen=sessionStorage.getItem("jordan-intro")==="1";}catch(e){}
-  if(seen||reduce) return;
+  if(seen) return;
   try{sessionStorage.setItem("jordan-intro","1");}catch(e){}
-  const d=document.createElement("div"); d.id="luxIntro";
-  d.innerHTML=`<div class="in-c">${star7("s7")}<p class="w">JORDAN</p><p class="t">A Journey Through Time</p></div>`;
+  const L_=(typeof lang!=="undefined"&&INTRO_TX[lang])?lang:"en", X=INTRO_TX[L_];
+  const d=document.createElement("div"); d.id="luxIntro"; d.className="cine"+(reduce?" still":""); d.setAttribute("role","presentation");
+  d.innerHTML=introScene()+`<div class="wel" dir="${L_==="ar"?"rtl":"ltr"}">${star7("w7")}${X.k?`<p class="wk">${X.k}</p>`:""}<p class="wh${L_==="ar"?" ar":""}">${X.h}</p><p class="ws">${X.s}</p></div>
+    <button type="button" class="in-skip">${X.skip}</button>`;
   document.body.appendChild(d); document.documentElement.classList.add("intro-on");
-  window.__introUntil=performance.now()+2050;
-  setTimeout(()=>{d.classList.add("go");document.documentElement.classList.remove("intro-on");},1900);
-  setTimeout(()=>d.remove(),3000);
+  const T0=performance.now(), END=reduce?2600:7600;
+  window.__introUntil=T0+END+250;
+  const timers=[];let raf=0,done=false;
+  /* the caravan walks in from the right edge of what is visible */
+  const svg=d.querySelector(".scn"), cv=d.querySelector(".cv");
+  const visW=()=>{const r=innerWidth/innerHeight;return Math.min(1600,900*r);};
+  if(!reduce&&cv.animate){const vw=visW(),x0=800+vw/2+40,dur=7000,x1=x0-(vw<700?135:175)*dur/1000;
+    cv.animate([{transform:`translate(${x0}px,716px)`},{transform:`translate(${x1}px,716px)`}],{duration:dur,delay:250,easing:"linear",fill:"both"});}
+  else cv.setAttribute("transform","translate(560 716)");
+  /* blowing sand */
+  const cvs=d.querySelector(".sand"),cx=cvs.getContext&&cvs.getContext("2d");
+  if(cx&&!reduce){const dpr=Math.min(2,devicePixelRatio||1);let W,H;const fit=()=>{W=cvs.width=innerWidth*dpr;H=cvs.height=innerHeight*dpr;};fit();
+    const N=Math.round(Math.min(220,innerWidth/6)),P=Array.from({length:N},()=>({x:Math.random()*W,y:H*(.45+Math.random()*.55),v:(.8+Math.random()*2.6)*dpr,s:(.5+Math.random()*1.5)*dpr,a:.25+Math.random()*.55,p:Math.random()*6.28,st:Math.random()<.14}));
+    const tick=t=>{cx.clearRect(0,0,W,H);for(const q of P){q.x-=q.v*(q.st?2.4:1);q.y+=Math.sin(t/700+q.p)*.35*dpr;if(q.x<-80){q.x=W+Math.random()*60;q.y=H*(.45+Math.random()*.55);}
+       if(q.st){cx.strokeStyle=`rgba(247,214,160,${q.a*.35})`;cx.lineWidth=q.s*.7;cx.beginPath();cx.moveTo(q.x,q.y);cx.lineTo(q.x+40*dpr,q.y-2*dpr);cx.stroke();}
+       else{cx.fillStyle=`rgba(250,222,170,${q.a})`;cx.fillRect(q.x,q.y,q.s,q.s);}}
+      if(!done)raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);addEventListener("resize",fit);}
+  const finish=()=>{if(done)return;done=true;timers.forEach(clearTimeout);d.classList.add("go");document.documentElement.classList.remove("intro-on");
+    setTimeout(()=>{cancelAnimationFrame(raf);d.remove();},1150);};
+  timers.push(setTimeout(()=>d.classList.add("night"),reduce?200:4000));
+  timers.push(setTimeout(finish,END));
+  const skip=()=>{if(done)return;const now=performance.now();window.__introUntil=now+300;
+    if(window.gsap){const g=gsap.globalTimeline,t=g.time();g.getChildren(true,true,false).forEach(tw=>{if(!tw.paused()&&tw.startTime()>t+.05)tw.startTime(t+Math.min(tw.startTime()-t,.35)*Math.min(1,(tw.startTime()-t)/((END-(now-T0))/1000)));});}
+    finish();};
+  d.querySelector(".in-skip").addEventListener("click",skip);
+  addEventListener("keydown",function k(e){if(e.key==="Escape"||e.key==="Enter"){skip();removeEventListener("keydown",k);}});
 })();
 function curtainLabel(){const id=(location.hash||"#home").slice(1),i=CH.findIndex(c=>c.id===id);
   if(i>=0) return [pad(i+1)+" / 06",cname(i)];
